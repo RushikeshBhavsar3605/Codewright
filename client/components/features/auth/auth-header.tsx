@@ -3,7 +3,7 @@ import { SignatureRule } from "@/components/brand/signature-rule";
 
 export function AuthHeader() {
   return (
-    <header className="w-full max-w-7xl mx-auto px-6 sm:px-8 pt-6 pb-2">
+    <header className="w-full max-w-[1160px] mx-auto px-6 sm:px-8 pt-6 pb-2">
       <div className="flex items-center justify-between gap-4 pb-5">
         <Link
           href="/"
