@@ -1,7 +1,9 @@
 import type { BotId } from "@/lib/constants/auth-preview";
 
+export type AllBotId = BotId | "docs" | "onboard" | "sre" | "refactor";
+
 interface BotMascotProps {
-  botId: BotId;
+  botId: AllBotId;
   className?: string;
 }
 
@@ -10,6 +12,7 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
 
   switch (botId) {
     case "index":
+      // Mint teal circle with tilted vertical pill eyes
       return (
         <svg
           viewBox="0 0 40 40"
@@ -40,6 +43,7 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
       );
 
     case "citation":
+      // Vivid purple tilted rounded square
       return (
         <svg
           viewBox="0 0 40 40"
@@ -77,6 +81,7 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
       );
 
     case "graph":
+      // Hot pink 4-lobe cloud blob
       return (
         <svg
           viewBox="0 0 40 40"
@@ -108,6 +113,7 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
       );
 
     case "trace":
+      // Electric blue rounded vertical squircle
       return (
         <svg
           viewBox="0 0 40 40"
@@ -136,6 +142,7 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
       );
 
     case "audit":
+      // Warm orange teardrop flame
       return (
         <svg
           viewBox="0 0 40 40"
@@ -163,6 +170,118 @@ export function BotMascot({ botId, className = "w-10 h-10" }: BotMascotProps) {
             rx="1.7"
             fill="#121212"
           />
+        </svg>
+      );
+
+    case "docs":
+      // Emerald green horizontal capsule with happy arch eyes
+      return (
+        <svg
+          viewBox="0 0 40 40"
+          className={sharedClass}
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="3" y="9" width="34" height="22" rx="11" fill="#4ADE80" />
+          <path
+            d="M12.5 21.5C12.5 18.8 14.2 17.2 16 17.2C17.8 17.2 19.2 18.8 19.2 21.5"
+            stroke="#121212"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M21 21.5C21 18.8 22.7 17.2 24.5 17.2C26.3 17.2 27.7 18.8 27.7 21.5"
+            stroke="#121212"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "onboard":
+      // Warm caramel circle tilted slightly right
+      return (
+        <svg
+          viewBox="0 0 40 40"
+          className={sharedClass}
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="20" cy="20" r="17.5" fill="#9A683B" />
+          <g transform="rotate(-10 20 20)">
+            <rect
+              x="14.2"
+              y="14.5"
+              width="3.5"
+              height="8.8"
+              rx="1.75"
+              fill="#121212"
+            />
+            <rect
+              x="21.8"
+              y="14.5"
+              width="3.5"
+              height="8.8"
+              rx="1.75"
+              fill="#121212"
+            />
+          </g>
+        </svg>
+      );
+
+    case "sre":
+      // Crimson rounded square
+      return (
+        <svg
+          viewBox="0 0 40 40"
+          className={sharedClass}
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="5" y="5" width="30" height="30" rx="10" fill="#EF4444" />
+          <rect
+            x="14.5"
+            y="16"
+            width="3.5"
+            height="8"
+            rx="1.75"
+            fill="#121212"
+          />
+          <rect x="22" y="16" width="3.5" height="8" rx="1.75" fill="#121212" />
+        </svg>
+      );
+
+    case "refactor":
+      // Amber dome shape tilted slightly
+      return (
+        <svg
+          viewBox="0 0 40 40"
+          className={sharedClass}
+          fill="none"
+          aria-hidden="true"
+        >
+          <g transform="rotate(-10 20 20)">
+            <path
+              d="M6 27C6 16.5 12.2 9.5 20 9.5C27.8 9.5 34 16.5 34 27C34 29.8 31.8 31.5 29 31.5H11C8.2 31.5 6 29.8 6 27Z"
+              fill="#F59E0B"
+            />
+            <rect
+              x="14.8"
+              y="16.5"
+              width="3.2"
+              height="7.5"
+              rx="1.6"
+              fill="#121212"
+            />
+            <rect
+              x="22"
+              y="16.5"
+              width="3.2"
+              height="7.5"
+              rx="1.6"
+              fill="#121212"
+            />
+          </g>
         </svg>
       );
   }
