@@ -1,17 +1,12 @@
 "use client";
 
+import { RepositoriesDashboard } from "@/components/features/dashboard/repositories-dashboard";
 import { RequireAuth } from "@/components/providers/require-auth";
-import { AppShell } from "@/components/layout/app-shell";
-// import { RepoDashboard } from "@/components/dashboard/repo-dashboard";
 
 export default function DashboardPage() {
   return (
     <RequireAuth>
-      <AppShell hideHeader>
-        <div className="flex min-h-svh items-center justify-center">
-          <div className="text-2xl font-bold">Welcome to CodeAtlas</div>
-        </div>
-      </AppShell>
+      <RepositoriesDashboard />
     </RequireAuth>
   );
 }

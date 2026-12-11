@@ -106,3 +106,41 @@
 .animate-float-slow {
   animation: floatSlow 4.5s ease-in-out infinite;
 }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes promoteIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    border-color: rgba(82, 209, 184, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.animate-promote {
+  animation: promoteIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer {
+  animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spin-fast {
+  animation: spin 0.7s linear infinite;
+}
