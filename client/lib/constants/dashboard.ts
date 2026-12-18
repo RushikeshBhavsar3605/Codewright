@@ -35,7 +35,7 @@ export function getLanguageColor(language: string | null): string {
 export function getRepoChatUrl(
   repo: Pick<Repository, "id" | "fullName">,
 ): string {
-  return `/chat?repo=${encodeURIComponent(repo.id)}`;
+  return `/chat/${encodeURIComponent(repo.id)}`;
 }
 
 export function formatRelativeTime(isoDate: string | null): string {
