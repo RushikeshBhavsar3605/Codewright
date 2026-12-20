@@ -44,11 +44,31 @@ export type ChatSession = {
   createdAt: string;
 };
 
+export type CitationGraphEdge = {
+  label: string;
+  filePath: string;
+  startLine?: number | null;
+  endLine?: number | null;
+};
+
 export type Citation = {
   filePath: string;
   startLine: number | null;
   endLine: number | null;
   language: string | null;
+  /** Optional progressive fields — rendered automatically once returned by backend */
+  commitSha?: string | null;
+  snippet?: string | null;
+  highlightLines?: number[];
+  callers?: CitationGraphEdge[];
+  callees?: CitationGraphEdge[];
+};
+
+export type ToolCallTrace = {
+  name: string;
+  ms?: number;
+  args?: Record<string, unknown>;
+  result?: Record<string, unknown> | string;
 };
 
 export type ChatMessage = {
@@ -57,6 +77,21 @@ export type ChatMessage = {
   content: string;
   citations: Citation[];
   createdAt: string;
+  /** Optional progressive fields — rendered automatically once returned by backend */
+  toolCalls?: ToolCallTrace[];
+  reasoningElapsedMs?: number;
+};
+
+export type FileSnippetResponse = {
+  filePath: string;
+  startLine: number;
+  endLine: number;
+  commitSha?: string | null;
+  branch?: string | null;
+  lines: string[];
+  highlightLines?: number[];
+  callers?: CitationGraphEdge[];
+  callees?: CitationGraphEdge[];
 };
 
 export class ApiError extends Error {
@@ -73,7 +108,7 @@ export function getApiBaseUrl() {
 }
 
 export function getGithubLoginUrl() {
-  return `${getApiBaseUrl}/oauth2/authorization/github`;
+  return `${getApiBaseUrl()}/oauth2/authorization/github`;
 }
 
 async function parseError(res: Response): Promise<string> {
@@ -102,7 +137,7 @@ export async function apiFetch<T>(
     throw new ApiError(res.status, await parseError(res));
   }
 
-  if (res.status == 204) {
+  if (res.status === 204) {
     return undefined as T;
   }
 
@@ -123,6 +158,23 @@ export const api = {
     apiFetch<Repository>(`/api/repos/${id}/index`, { method: "POST" }),
   indexStatus: (id: string) =>
     apiFetch<IndexStatusResponse>(`/api/repos/${id}/status`),
+
+  /** Optional progressive repo endpoints */
+  listRepoFiles: (id: string) => apiFetch<string[]>(`/api/repos/${id}/files`),
+  getFileSnippet: (
+    id: string,
+    filePath: string,
+    startLine?: number | null,
+    endLine?: number | null,
+  ) => {
+    const params = new URLSearchParams({ path: filePath });
+    if (startLine != null) params.set("startLine", String(startLine));
+    if (endLine != null) params.set("endLine", String(endLine));
+    return apiFetch<FileSnippetResponse>(
+      `/api/repos/${id}/file?${params.toString()}`,
+    );
+  },
+
   createSession: (repositoryId: string, title?: string) =>
     apiFetch<ChatSession>("/api/chat/sessions", {
       method: "POST",
@@ -132,6 +184,11 @@ export const api = {
     apiFetch<ChatSession[]>(
       `/api/chat/sessions?repositoryId=${encodeURIComponent(repositoryId)}`,
     ),
+  /** Optional progressive endpoint: list sessions across all repos */
+  listAllSessions: () => apiFetch<ChatSession[]>("/api/chat/sessions"),
+  /** Optional progressive endpoint: delete a chat session */
+  deleteSession: (sessionId: string) =>
+    apiFetch<void>(`/api/chat/sessions/${sessionId}`, { method: "DELETE" }),
   getMessages: (sessionId: string) =>
     apiFetch<ChatMessage[]>(`/api/chat/sessions/${sessionId}`),
 };

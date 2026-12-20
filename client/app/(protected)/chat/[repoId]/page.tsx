@@ -1,17 +1,27 @@
-import ChatView from "@/components/chat/chat-view";
 import { RequireAuth } from "@/components/providers/require-auth";
-import { use } from "react";
+import { ChatWorkspace } from "@/components/features/chat/chat-workspace";
+import { Suspense } from "react";
 
-export default function ChatPage({
-  params,
-}: {
-  params: Promise<{ repoId: string }>;
-}) {
-  const { repoId } = use(params);
+type ChatRepoPageProps = {
+  params: Promise<{
+    repoId: string;
+  }>;
+};
+
+export default function ChatRepoPage({ params }: ChatRepoPageProps) {
+  return (
+    <Suspense fallback={<div>Loading chat...</div>}>
+      <ChatRepoContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ChatRepoContent({ params }: ChatRepoPageProps) {
+  const { repoId } = await params;
 
   return (
     <RequireAuth>
-      <ChatView repoId={repoId} />
+      <ChatWorkspace repoId={repoId} />
     </RequireAuth>
   );
 }
