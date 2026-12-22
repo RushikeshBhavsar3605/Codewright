@@ -2,6 +2,7 @@ package CodeAtlas.backend.config;
 
 import java.util.concurrent.Executor;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
@@ -17,12 +18,19 @@ public class AppConfig {
     }
 
     @Bean(name = "indexingExecutor")
-    Executor indexingExecutor() {
+    Executor indexingExecutor(
+            @Value("${app.indexing.concurrency:2}") int concurrency,
+            @Value("${app.indexing.queue-capacity:4}") int queueCapacity) {
+        if (concurrency <= 0 || queueCapacity < 0) {
+            throw new IllegalArgumentException("Indexing concurrency must be positive and queue capacity non-negative");
+        }
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setCorePoolSize(2);
-        executor.setMaxPoolSize(4);
-        executor.setQueueCapacity(50);
+        executor.setCorePoolSize(concurrency);
+        executor.setMaxPoolSize(concurrency);
+        executor.setQueueCapacity(queueCapacity);
         executor.setThreadNamePrefix("index-");
+        executor.setWaitForTasksToCompleteOnShutdown(true);
+        executor.setAwaitTerminationSeconds(30);
         executor.initialize();
 
         return executor;

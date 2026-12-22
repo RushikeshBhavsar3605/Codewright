@@ -3,6 +3,7 @@ package CodeAtlas.backend.exceptions;
 import java.time.Instant;
 import java.util.Map;
 
+import org.springframework.core.task.TaskRejectedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -24,6 +25,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UnauthorizedException.class)
     ResponseEntity<Map<String, Object>> handleUnauthorized(UnauthorizedException ex) {
         return error(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(TaskRejectedException.class)
+    ResponseEntity<Map<String, Object>> handleTaskRejected(TaskRejectedException ex) {
+        return error(HttpStatus.SERVICE_UNAVAILABLE, "Indexing capacity is busy; retry later");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -3,6 +3,7 @@ package CodeAtlas.backend.controllers;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.core.task.TaskRejectedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -48,7 +49,12 @@ public class RepoController {
     public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
         UUID userId = currentUser.require().getId();
         Repository repo = indexingService.startIndexing(id, userId);
-        indexingService.indexAsync(id, userId);
+        try {
+            indexingService.indexAsync(id, userId);
+        } catch (TaskRejectedException ex) {
+            indexingService.markFailed(id, "Indexing queue is full; retry later");
+            throw ex;
+        }
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
     }
 
