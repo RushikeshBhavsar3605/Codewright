@@ -4,9 +4,15 @@ import Link from "next/link";
 import { SignatureRule } from "@/components/brand/signature-rule";
 import { FOOTER_COLUMNS } from "@/lib/constants/landing";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
+import { useEffect, useState } from "react";
 
 export function LandingFooter() {
   const { openOAuth, openDemo } = useLandingModals();
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="w-full max-w-[1160px] mx-auto px-6 sm:px-8 pt-16 pb-20">
@@ -116,9 +122,7 @@ export function LandingFooter() {
 
       {/* Bottom Legal Line */}
       <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#636366]">
-        <span>
-          © {new Date().getFullYear()} CodeAtlas Inc. All rights reserved.
-        </span>
+        <span>© {currentYear} CodeAtlas Inc. All rights reserved.</span>
         <div className="flex items-center gap-5">
           <Link href="/terms" className="hover:text-white transition-colors">
             Terms
