@@ -8,155 +8,13 @@ import type {
   ToolCallTrace,
 } from "@/lib/api";
 import { toast } from "@/components/ui/toast";
-import { formatCitationKey, highlightCodeTokens } from "@/lib/constants/chat";
+import { formatCitationKey } from "@/lib/constants/chat";
 import { CitationEvidenceCard } from "@/components/features/chat/citation-evidence-card";
+import { MarkdownRenderer } from "@/components/features/chat/markdown-renderer";
 
 interface ChatMessageItemProps {
   message: ChatMessage;
   repo: Repository | undefined;
-}
-
-/** Lightweight zero-dependency Markdown renderer (code blocks, lists, inline code, bold) */
-function FormattedAnswer({ content }: { content: string }) {
-  const segments = React.useMemo(() => {
-    const parts: { type: "text" | "code"; lang?: string; body: string }[] = [];
-    const fenceRegex = /```([\w-]*)\n([\s\S]*?)```/g;
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
-
-    while ((match = fenceRegex.exec(content)) !== null) {
-      if (match.index > lastIndex) {
-        parts.push({
-          type: "text",
-          body: content.slice(lastIndex, match.index),
-        });
-      }
-      parts.push({
-        type: "code",
-        lang: match[1] || "code",
-        body: match[2].replace(/\n$/, ""),
-      });
-      lastIndex = fenceRegex.lastIndex;
-    }
-
-    if (lastIndex < content.length) {
-      parts.push({ type: "text", body: content.slice(lastIndex) });
-    }
-    return parts;
-  }, [content]);
-
-  const handleCopyCode = async (code: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      toast.add({
-        title: "Copied",
-        description: "Code snippet copied.",
-        type: "success",
-      });
-    } catch {
-      // ignore
-    }
-  };
-
-  return (
-    <div className="text-[14px] leading-[1.68] text-[#27272A] dark:text-[#E5E5EA] space-y-3">
-      {segments.map((seg, idx) => {
-        if (seg.type === "code") {
-          return (
-            <div
-              key={idx}
-              className="rounded-xl bg-[#F5F5F7] dark:bg-[#0F0F0F] hairline overflow-hidden"
-            >
-              <div className="px-3 py-1.5 bg-[#EAEAEF] dark:bg-[#151515] border-b border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-[#636366]">
-                <span>{seg.lang}</span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyCode(seg.body)}
-                  className="text-[#52525B] hover:text-[#111111] dark:text-[#8E8E93] dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  Copy
-                </button>
-              </div>
-              <pre
-                className="p-3 font-mono text-[12px] text-[#18181B] dark:text-[#D4D4D8] overflow-x-auto leading-relaxed"
-                dangerouslySetInnerHTML={{
-                  __html: highlightCodeTokens(seg.body),
-                }}
-              />
-            </div>
-          );
-        }
-
-        const blocks = seg.body
-          .split(/\n{2,}/)
-          .map((b) => b.trim())
-          .filter(Boolean);
-
-        return (
-          <React.Fragment key={idx}>
-            {blocks.map((block, bIdx) => {
-              const lines = block.split("\n");
-              const isBulletList = lines.every((l) =>
-                /^[-*]\s+/.test(l.trim()),
-              );
-
-              if (isBulletList) {
-                return (
-                  <ul
-                    key={bIdx}
-                    className="list-disc pl-5 space-y-1.5 text-[#3F3F46] dark:text-[#D4D4D8]"
-                  >
-                    {lines.map((l, lIdx) => (
-                      <li key={lIdx}>
-                        <InlineText text={l.trim().replace(/^[-*]\s+/, "")} />
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-
-              return (
-                <p key={bIdx} className="whitespace-pre-wrap">
-                  <InlineText text={block} />
-                </p>
-              );
-            })}
-          </React.Fragment>
-        );
-      })}
-    </div>
-  );
-}
-
-function InlineText({ text }: { text: string }) {
-  const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
-  return (
-    <>
-      {tokens.map((tok, i) => {
-        if (tok.startsWith("`") && tok.endsWith("`")) {
-          return (
-            <code
-              key={i}
-              className="px-1.5 py-0.5 rounded bg-black/[0.06] dark:bg-[#1C1C1C] font-mono text-[12px] text-[#111111] dark:text-[#F4F4F5]"
-            >
-              {tok.slice(1, -1)}
-            </code>
-          );
-        }
-        if (tok.startsWith("**") && tok.endsWith("**")) {
-          return (
-            <strong
-              key={i}
-              className="text-[#111111] dark:text-white font-semibold"
-            >
-              {tok.slice(2, -2)}
-            </strong>
-          );
-        }
-        return <React.Fragment key={i}>{tok}</React.Fragment>;
-      })}
-    </>
-  );
 }
 
 export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
@@ -203,7 +61,6 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
 
   return (
     <article className="space-y-3 animate-swap">
-      {/* Collapsible Reasoning & Tool-Call Trace Accordion (auto-renders when trace data exists) */}
       {(tools.length > 0 || elapsedLabel) && (
         <div className="rounded-2xl bg-white dark:bg-[#141414] hairline overflow-hidden">
           <button
@@ -270,10 +127,8 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
         </div>
       )}
 
-      {/* Assistant Markdown Content */}
-      <FormattedAnswer content={message.content} />
+      <MarkdownRenderer content={message.content} />
 
-      {/* Citations & Copy Footer */}
       <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {message.citations.map((cite) => {
@@ -323,7 +178,6 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
         </button>
       </div>
 
-      {/* Inline Commit-Pinned Citation Evidence Card */}
       {activeCitation && (
         <CitationEvidenceCard
           repo={repo}

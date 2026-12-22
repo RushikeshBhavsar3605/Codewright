@@ -19,6 +19,7 @@ import { ChatHeader } from "@/components/features/chat/chat-header";
 import { ChatEmptyState } from "@/components/features/chat/chat-empty-state";
 import { ChatMessageItem } from "@/components/features/chat/chat-message-item";
 import { ChatComposer } from "@/components/features/chat/chat-composer";
+import { MarkdownRenderer } from "./markdown-renderer";
 
 interface ChatWorkspaceProps {
   repoId: string;
@@ -330,10 +331,10 @@ export function ChatWorkspace({ repoId }: ChatWorkspaceProps) {
                     </div>
 
                     {streamChat.streamText && (
-                      <div className="text-[14px] leading-[1.68] text-[#27272A] dark:text-[#E5E5EA] whitespace-pre-wrap">
-                        {streamChat.streamText}
-                        <span className="stream-cursor" />
-                      </div>
+                      <MarkdownRenderer
+                        content={streamChat.streamText}
+                        isStreaming
+                      />
                     )}
                   </article>
                 )}
@@ -341,9 +342,7 @@ export function ChatWorkspace({ repoId }: ChatWorkspaceProps) {
                 {/* Aborted Stream Notice */}
                 {!streamChat.streaming && streamChat.stoppedPreview && (
                   <article className="space-y-2 animate-swap">
-                    <div className="text-[14px] leading-[1.68] text-[#27272A] dark:text-[#E5E5EA] whitespace-pre-wrap">
-                      {streamChat.stoppedPreview}
-                    </div>
+                    <MarkdownRenderer content={streamChat.stoppedPreview} />
                     <span className="inline-flex px-2.5 py-0.5 rounded-full bg-white dark:bg-[#141414] hairline font-mono text-[11px] text-[#636366] dark:text-[#8E8E93]">
                       Generation stopped
                     </span>
