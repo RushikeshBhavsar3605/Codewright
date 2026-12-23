@@ -1,4 +1,4 @@
-import type { BotId } from "@/lib/constants/auth-preview";
+type BotId = "index" | "citation" | "graph" | "trace" | "audit";
 
 export type AllBotId = BotId | "docs" | "onboard" | "sre" | "refactor";
 

@@ -1,13 +1,13 @@
-import { GITHUB_PERMISSIONS } from "@/lib/constants/auth-preview";
+import { LOGIN_GITHUB_PERMISSIONS } from "@/lib/constants/login-preview";
 
 export function AuthPermissionsCard() {
   return (
     <div className="rounded-2xl bg-[#141414] hairline p-5 mb-6">
       <div className="text-[12px] font-medium text-[#8E8E93] mb-3.5">
-        Minimal GitHub permissions
+        How CodeAtlas uses GitHub
       </div>
       <ul className="space-y-3">
-        {GITHUB_PERMISSIONS.map((item) => (
+        {LOGIN_GITHUB_PERMISSIONS.map((item) => (
           <li
             key={item.label}
             className="flex items-center justify-between gap-3 text-[13px]"

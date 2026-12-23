@@ -1,7 +1,7 @@
 "use client";
 
 import { AuthPanel } from "@/components/features/auth/auth-panel";
-import { BotPreviewShowcase } from "@/components/features/auth/bot-preview-showcase";
+import { RepositoryPreviewShowcase } from "@/components/features/auth/repository-preview-showcase";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -58,7 +58,7 @@ export default function LoginClient() {
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
         <AuthPanel />
-        <BotPreviewShowcase />
+        <RepositoryPreviewShowcase />
       </div>
     </div>
   );

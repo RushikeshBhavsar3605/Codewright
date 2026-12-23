@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { GITHUB_PERMISSIONS } from "@/lib/constants/auth-preview";
+import { GITHUB_PERMISSIONS } from "@/lib/constants/landing-modal-preview";
 
 interface LandingModalContextValue {
   openOAuth: () => void;
