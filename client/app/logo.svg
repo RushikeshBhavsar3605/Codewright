@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="CodeAtlas core ring badge">
-  <rect width="128" height="128" rx="24" fill="#0A0A0A" />
-
-  <g transform="translate(64 64) scale(1.2) translate(-64 -64)">
-    <path d="M64 30 A34 34 0 1 0 97.6 71.2 L78.8 67.6 A15 15 0 1 1 64 49 Z" fill="#FFFFFF" />
-    <circle cx="85" cy="43" r="10.5" fill="#FFFFFF" />
-  </g>
+  <circle cx="64" cy="64" r="56" fill="#0A0A0A" />
+  <path d="M64 30 A34 34 0 1 0 97.6 71.2 L78.8 67.6 A15 15 0 1 1 64 49 Z" fill="#FFFFFF" />
+  <circle cx="85" cy="43" r="10.5" fill="#FFFFFF" />
 </svg>
