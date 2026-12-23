@@ -19,14 +19,14 @@ export function HowItWorks() {
 
   const handleToggleRepoIndex = (repoName: string) => {
     if (indexedRepos[repoName]) {
-      showToast(`${repoName} is already indexed and synced.`);
+      showToast(`${repoName} is already indexed and ready for chat.`);
       return;
     }
     setIndexingRepo(repoName);
     setTimeout(() => {
       setIndexedRepos((prev) => ({ ...prev, [repoName]: true }));
       setIndexingRepo(null);
-      showToast(`Indexed ${repoName} with repository RAG.`);
+      showToast(`Indexed ${repoName}; it is ready for chat.`);
     }, 850);
   };
 
@@ -49,15 +49,14 @@ export function HowItWorks() {
         <div className="lg:col-span-6 space-y-4 text-[15.5px] leading-[1.6] text-[#8E8E93]">
           <p>
             <span className="text-white font-medium">
-              CodeAtlas connects to your GitHub repositories for focused
-              repository reading.
+              Connect GitHub and select a repository.
             </span>{" "}
-            Choose a repository, select an indexing mode, and ask grounded
-            questions from one web-based workspace.
+            The workflow centers on indexing your repo once and chatting
+            normally while retrieval runs internally.
           </p>
           <p>
-            Run Basic or Hierarchical RAG and review relevant file references
-            with the context retrieved for each answer.
+            Review relevant file references with the context retrieved for each
+            answer.
           </p>
         </div>
       </div>
@@ -103,7 +102,7 @@ export function HowItWorks() {
         >
           <div className="lg:col-span-5 space-y-3">
             <div className="text-[12px] font-mono text-[#52D1B8]">
-              STEP {stage.step} · {stage.label.toUpperCase()}
+              STEP {stage.step} · {stage.eyebrow ?? stage.label.toUpperCase()}
             </div>
             <h3 className="text-[24px] sm:text-[28px] font-semibold tracking-editorial text-white leading-tight">
               {stage.title}

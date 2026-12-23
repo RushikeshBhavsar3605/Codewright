@@ -3,10 +3,10 @@
 import * as React from "react";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
 
-const MODES = [
-  { name: "Basic RAG", icon: "M8 5h8M8 9h5M8 13h8M8 17h5" },
-  { name: "Hierarchical", icon: "M12 4v5M7 9h10M7 9v4M17 9v4M7 13h10" },
-  { name: "Repo Chat", icon: "M5 6h14v10H9l-4 3V6Z" },
+const REPO_SHORTCUTS = [
+  { name: "payment-api", icon: "M8 5h8M8 9h5M8 13h8M8 17h5" },
+  { name: "notes-web", icon: "M12 4v5M7 9h10M7 9v4M17 9v4M7 13h10" },
+  { name: "cli-tool", icon: "M5 6h14v10H9l-4 3V6Z" },
 ];
 
 const THREADS = [
@@ -48,8 +48,8 @@ export function HeroWorkspace() {
             <span className="text-white font-medium">
               Connect your GitHub repositories,
             </span>{" "}
-            index them with Basic or Hierarchical RAG, and ask grounded
-            questions directly in the browser.
+            index them on demand, and ask grounded questions directly in the
+            browser.
           </p>
         </div>
       </div>
@@ -68,12 +68,12 @@ export function HeroWorkspace() {
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2 mb-5">
-              {MODES.map((mode, idx) => (
+              {REPO_SHORTCUTS.map((repo, idx) => (
                 <button
-                  key={mode.name}
+                  key={repo.name}
                   type="button"
-                  onClick={() => showToast(`${mode.name} selected`)}
-                  className={`flex flex-col items-center gap-2 p-3 rounded-2xl transition-all cursor-pointer ${idx === 1 ? "bg-[#222222] border border-white/12" : "bg-transparent border border-transparent hover:bg-white/[0.03]"}`}
+                  onClick={() => showToast(`Opened ${repo.name}`)}
+                  className={`flex flex-col items-center gap-2 p-3 rounded-2xl transition-all cursor-pointer ${idx === 0 ? "bg-[#222222] border border-white/12" : "bg-transparent border border-transparent hover:bg-white/[0.03]"}`}
                 >
                   <svg
                     className="w-5 h-5 text-[#A1A1AA]"
@@ -82,10 +82,10 @@ export function HeroWorkspace() {
                     stroke="currentColor"
                     strokeWidth={1.5}
                   >
-                    <path d={mode.icon} />
+                    <path d={repo.icon} />
                   </svg>
                   <span className="text-[10.5px] font-medium text-white truncate max-w-full">
-                    {mode.name}
+                    {repo.name}
                   </span>
                 </button>
               ))}
@@ -119,7 +119,7 @@ export function HeroWorkspace() {
               <div className="flex items-center justify-between mb-6">
                 <div className="w-14 hidden sm:block" />
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E1E1E] hairline text-[12.5px] font-medium text-white">
-                  payment-api · Hierarchical RAG
+                  payment-api · main
                 </div>
                 <button
                   type="button"
@@ -151,9 +151,7 @@ export function HeroWorkspace() {
                   <div className="max-w-[88%] rounded-2xl bg-[#1F1F1F] hairline-subtle px-4 py-3 space-y-1.5 text-[12.5px] text-[#D4D4D8] font-mono">
                     <div className="flex items-start gap-2">
                       <span className="text-[#22C55E]">✓</span>
-                      <span>
-                        payment-api → 142 files indexed (Hierarchical RAG)
-                      </span>
+                      <span>payment-api → 142 files indexed</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-[#22C55E]">✓</span>
@@ -167,7 +165,7 @@ export function HeroWorkspace() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="text-[11px] font-medium text-[#8E8E93] mb-0.5">
-                    Hierarchical RAG active
+                    payment-api indexed
                   </div>
                   <p className="text-[13px] text-[#D4D4D8]">
                     Grounded in indexed repo chunks

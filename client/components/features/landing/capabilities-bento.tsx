@@ -9,12 +9,17 @@ const CONTEXT_ROWS = [
   ["handlers/login.go", "Folder summary", "Medium match"],
   ["config/jwt.go", "Chunk #7 · lines 10–29", "Context"],
 ];
+const SURFACES = [
+  { id: "public", label: "Public Repos" },
+  { id: "private", label: "Private Repos" },
+  { id: "web", label: "Web Chat" },
+] as const;
 
 export function CapabilitiesBento() {
   const [selectedLayer, setSelectedLayer] = React.useState(0);
-  const [surface, setSurface] = React.useState<
-    "web" | "basic" | "hierarchical"
-  >("web");
+  const [surface, setSurface] = React.useState<"public" | "private" | "web">(
+    "web",
+  );
 
   return (
     <section
@@ -30,8 +35,8 @@ export function CapabilitiesBento() {
           Everything you need to read any codebase.
         </h2>
         <p className="text-[15.5px] leading-relaxed text-[#8E8E93]">
-          Index repositories on demand and switch between Basic RAG for quick
-          lookups and Hierarchical RAG for broader context.
+          Index repositories on demand and chat normally while CodeAtlas
+          retrieves the right context internally.
         </p>
       </div>
 
@@ -39,16 +44,17 @@ export function CapabilitiesBento() {
         <div className="rounded-[28px] bg-[#141414] hairline p-6 sm:p-7 flex flex-col justify-between">
           <div className="mb-6">
             <h3 className="text-[21px] font-semibold text-white mb-2">
-              Basic &amp; Hierarchical RAG modes
+              Internal Basic &amp; Hierarchical RAG
             </h3>
             <p className="text-[14px] text-[#8E8E93] leading-relaxed">
-              Use Basic RAG for quick snippet lookups, or Hierarchical RAG for
-              layered folder and architecture questions.
+              Chat normally in one thread—CodeAtlas combines Basic and
+              Hierarchical RAG internally to pull exact snippets and broader
+              folder context.
             </p>
           </div>
           <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4">
             <div className="text-[12.5px] font-medium text-white mb-2">
-              Hierarchical RAG
+              Retrieval pipeline
             </div>
             <p className="text-[13px] text-[#D4D4D8] leading-relaxed">
               Built repo summary, folder overviews, and searchable code chunks
@@ -153,28 +159,24 @@ export function CapabilitiesBento() {
           </div>
           <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4">
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#121212] hairline mb-4">
-              {(["web", "basic", "hierarchical"] as const).map((tab) => (
+              {SURFACES.map((tab) => (
                 <button
-                  key={tab}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setSurface(tab)}
-                  className={`px-3.5 py-1 rounded-full text-[12px] font-medium ${surface === tab ? "bg-white text-[#0A0A0A]" : "text-[#8E8E93] hover:text-white"}`}
+                  onClick={() => setSurface(tab.id)}
+                  className={`px-3.5 py-1 rounded-full text-[12px] font-medium ${surface === tab.id ? "bg-white text-[#0A0A0A]" : "text-[#8E8E93] hover:text-white"}`}
                 >
-                  {tab === "web"
-                    ? "Web Chat"
-                    : tab === "basic"
-                      ? "Basic RAG"
-                      : "Hierarchical RAG"}
+                  {tab.label}
                 </button>
               ))}
             </div>
             <div className="rounded-xl bg-[#121212] hairline p-3.5 text-[12.5px] text-[#8E8E93]">
               {surface === "web" &&
                 "Chat with a selected repository in your browser."}
-              {surface === "basic" &&
-                "Retrieve the most relevant code chunks quickly."}
-              {surface === "hierarchical" &&
-                "Use summaries and chunks for layered repository context."}
+              {surface === "public" &&
+                "Browse and filter public GitHub repositories."}
+              {surface === "private" &&
+                "Browse and filter private GitHub repositories."}
             </div>
           </div>
         </div>

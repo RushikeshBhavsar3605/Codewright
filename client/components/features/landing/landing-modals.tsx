@@ -165,8 +165,8 @@ export function LandingModalProvider({
                   Explore CodeAtlas
                 </h3>
                 <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-5">
-                  See repository indexing and grounded chat with Basic or
-                  Hierarchical RAG.
+                  See how repository indexing and grounded chat use RAG
+                  automatically behind the scenes.
                 </p>
 
                 {demoSubmitted ? (

@@ -30,7 +30,7 @@ export function LandingFooter() {
           </h2>
           <p className="text-[15px] leading-relaxed text-[#8E8E93]">
             Connect your GitHub account, select a repository, and start chatting
-            with Basic or Hierarchical RAG.
+            with your code right away.
           </p>
         </div>
 

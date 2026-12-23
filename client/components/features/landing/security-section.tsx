@@ -59,9 +59,9 @@ export function SecuritySection() {
                 Your indexed repos · 3 active
               </div>
               {[
-                { name: "payment-api", meta: "142 chunks · Hierarchical RAG" },
-                { name: "notes-web", meta: "96 chunks · Basic RAG" },
-                { name: "cli-tool", meta: "38 chunks · Hierarchical RAG" },
+                { name: "payment-api", meta: "142 chunks · Indexed" },
+                { name: "notes-web", meta: "96 chunks · Indexed" },
+                { name: "cli-tool", meta: "38 chunks · Indexed" },
               ].map((item) => (
                 <div
                   key={item.name}
@@ -184,9 +184,6 @@ export function SecuritySection() {
               </div>
               <div className="text-[12.5px] text-white mb-3 truncate">
                 {nextAction.action} {nextAction.detail}?
-              </div>
-              <div className="text-[11px] text-[#8E8E93] mb-3">
-                Mode: Hierarchical RAG
               </div>
               <div className="flex items-center gap-2">
                 <button

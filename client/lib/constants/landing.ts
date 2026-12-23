@@ -11,6 +11,7 @@ export interface PipelineStage {
   id: string;
   step: string;
   label: string;
+  eyebrow?: string;
   title: string;
   description: string;
 }
@@ -28,17 +29,18 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     id: "index",
     step: "02",
     label: "Select & Index",
-    title: "Choose a repository and indexing mode",
+    title: "Index a repository once",
     description:
-      "Select a repository and run Basic RAG for quick chunk search or Hierarchical RAG for summaries and architecture context.",
+      "Select a repository and index it on demand, then chat normally while retrieval runs internally.",
   },
   {
-    id: "hierarchical",
+    id: "rag-pipeline",
     step: "03",
-    label: "Hierarchical RAG",
+    label: "RAG Pipeline",
+    eyebrow: "INTERNAL RAG",
     title: "Multi-level repository indexing & retrieval",
     description:
-      "Hierarchical RAG builds layered summaries from repository to folder to file to code chunks alongside Basic RAG chunk search, supporting both broad architecture questions and targeted lookups.",
+      "Basic and Hierarchical RAG run automatically behind the scenes, building layered repository, folder, file, and code-chunk context with no mode switching required.",
   },
   {
     id: "chat",
@@ -90,7 +92,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: "How JWT authentication works", badge: "Cited" },
       { label: "Which files configure retries", badge: "Cited" },
     ],
-    calloutName: "Hierarchical RAG",
+    calloutName: "Repo Overview",
     calloutText: "Repository, folder, and file summaries provide the overview.",
   },
   {
@@ -110,7 +112,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         highlight: true,
       },
     ],
-    calloutName: "Basic RAG",
+    calloutName: "Code Lookup",
     calloutText: "Relevant code chunks are grouped in the same chat thread.",
   },
   {
@@ -126,7 +128,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: "Matched Chunks", badge: "Relevant" },
       { label: "Key Files", badge: "Referenced" },
     ],
-    calloutName: "Hierarchical RAG",
+    calloutName: "Context Mapping",
     calloutText: "Explore the repository overview before diving into files.",
   },
 ];
@@ -137,8 +139,7 @@ export const FOOTER_COLUMNS = [
     links: [
       "Overview",
       "Repo Indexing",
-      "Hierarchical RAG",
-      "Basic RAG",
+      "RAG Retrieval",
       "Repo Dashboard",
       "Cited Chat",
     ],
