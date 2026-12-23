@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/app/logo.svg";
 import { SignatureRule } from "@/components/brand/signature-rule";
 import { FOOTER_COLUMNS } from "@/lib/constants/landing";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
@@ -58,9 +60,7 @@ export function LandingFooter() {
         <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-white/[0.08] flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              </span>
+              <Image src={logo} alt="" width={24} height={24} />
               <span className="text-[14px] font-bold tracking-[0.06em] uppercase text-white">
                 CODEATLAS
               </span>

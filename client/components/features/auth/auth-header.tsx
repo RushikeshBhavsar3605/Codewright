@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/app/logo.svg";
 import { SignatureRule } from "@/components/brand/signature-rule";
 
 export function AuthHeader() {
@@ -9,6 +11,13 @@ export function AuthHeader() {
           href="/"
           className="flex items-center gap-3 group focus:outline-none"
         >
+          <Image
+            src={logo}
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
           <span className="text-[13px] font-bold tracking-[0.06em] uppercase text-white">
             CODEATLAS
           </span>

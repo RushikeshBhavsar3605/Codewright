@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/app/logo.svg";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
 
 const NAV_ITEMS = [
@@ -65,6 +67,13 @@ export function LandingHeader() {
           href="/"
           className="flex items-center gap-2.5 group focus:outline-none"
         >
+          <Image
+            src={logo}
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
           <span className="text-[12.5px] font-bold tracking-[0.06em] uppercase text-white">
             CODEATLAS
           </span>
