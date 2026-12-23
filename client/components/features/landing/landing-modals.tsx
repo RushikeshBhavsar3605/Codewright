@@ -162,11 +162,11 @@ export function LandingModalProvider({
                 </div>
 
                 <h3 className="text-[22px] font-semibold tracking-editorial text-white mb-2">
-                  Talk to our engineering team
+                  Explore CodeAtlas
                 </h3>
                 <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-5">
-                  See cross-repo AST indexing, GitHub Enterprise SSO, and VPC
-                  deployment live on your own architecture.
+                  See repository indexing and grounded chat with Basic or
+                  Hierarchical RAG.
                 </p>
 
                 {demoSubmitted ? (
@@ -186,7 +186,7 @@ export function LandingModalProvider({
                       type="text"
                       value={demoOrg}
                       onChange={(e) => setDemoOrg(e.target.value)}
-                      placeholder="GitHub org or team size (optional)"
+                      placeholder="Repository or account details (optional)"
                       className="w-full h-11 px-4 rounded-full bg-[#1A1A1A] border border-white/12 text-[13.5px] text-white placeholder-[#636366] focus:outline-none focus:border-white/35"
                     />
                     <button

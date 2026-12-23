@@ -1,19 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { BotMascot } from "@/components/brand/bot-mascot";
 import { SignatureRule } from "@/components/brand/signature-rule";
-import {
-  PARADE_BOTS,
-  PIPELINE_STAGES,
-  SANDBOX_REPOS,
-} from "@/lib/constants/landing";
+import { PIPELINE_STAGES, SANDBOX_REPOS } from "@/lib/constants/landing";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
 
-export function BotParadeStage() {
+export function HowItWorks() {
   const { showToast } = useLandingModals();
   const [activeStage, setActiveStage] = React.useState(1);
-  const [hoveredBot, setHoveredBot] = React.useState<string | null>(null);
   const [indexedRepos, setIndexedRepos] = React.useState<
     Record<string, boolean>
   >(() =>
@@ -32,7 +26,7 @@ export function BotParadeStage() {
     setTimeout(() => {
       setIndexedRepos((prev) => ({ ...prev, [repoName]: true }));
       setIndexingRepo(null);
-      showToast(`Indexed ${repoName} into AST graph.`);
+      showToast(`Indexed ${repoName} with repository RAG.`);
     }, 850);
   };
 
@@ -47,62 +41,25 @@ export function BotParadeStage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-14">
         <div className="lg:col-span-6">
           <h2 className="text-[36px] sm:text-[48px] font-semibold leading-[1.06] tracking-editorial text-white">
-            Work with Bots
+            Understand code in
             <br />
-            like teammates.
+            four simple steps.
           </h2>
         </div>
         <div className="lg:col-span-6 space-y-4 text-[15.5px] leading-[1.6] text-[#8E8E93]">
           <p>
             <span className="text-white font-medium">
-              CodeAtlas plugs straight into GitHub, like a senior engineer.
+              CodeAtlas connects to your GitHub repositories for focused
+              repository reading.
             </span>{" "}
-            Choose repositories to index, ask complex architecture questions, or
-            trace bugs across microservices.
+            Choose a repository, select an indexing mode, and ask grounded
+            questions from one web-based workspace.
           </p>
           <p>
-            Every response is grounded in your live AST symbol graph and
-            anchored to verifiable file paths, line numbers, and commit SHAs.
+            Run Basic or Hierarchical RAG and review relevant file references
+            with the context retrieved for each answer.
           </p>
         </div>
-      </div>
-
-      {/* Staggered 9-Bot Mascot Wave */}
-      <div className="grid grid-cols-3 sm:grid-cols-9 gap-4 sm:gap-3 items-center justify-items-center pt-4 pb-14">
-        {PARADE_BOTS.map((bot) => {
-          const isHovered = hoveredBot === bot.id;
-          return (
-            <button
-              key={bot.id}
-              type="button"
-              onMouseEnter={() => setHoveredBot(bot.id)}
-              onMouseLeave={() => setHoveredBot(null)}
-              onClick={() => setActiveStage(bot.stageIndex)}
-              className={`relative group flex flex-col items-center cursor-pointer transition-transform duration-200 ${bot.offsetClass}`}
-            >
-              {/* Hover Tooltip */}
-              <div
-                className={`pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-xl bg-[#202020] border border-white/14 px-3 py-1.5 text-center shadow-[0_10px_28px_rgba(0,0,0,0.75)] transition-all duration-150 ${
-                  isHovered
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-1"
-                }`}
-              >
-                <div className="text-[11.5px] font-medium text-white">
-                  {bot.name}
-                </div>
-                <div className="text-[10.5px] text-[#8E8E93]">{bot.role}</div>
-              </div>
-
-              <div className="bot-mascot">
-                <BotMascot
-                  botId={bot.id}
-                  className="w-14 h-14 sm:w-16 sm:h-16"
-                />
-              </div>
-            </button>
-          );
-        })}
       </div>
 
       {/* Interactive 4-Stage Pipeline Sandbox */}
@@ -160,16 +117,16 @@ export function BotParadeStage() {
             {activeStage === 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-[12px] text-[#8E8E93] pb-2 border-b border-white/[0.06]">
-                  <span>GitHub App Installation</span>
+                  <span>GitHub connection</span>
                   <span className="font-mono text-[#4ADE80]">Read-only</span>
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <div>
                     <div className="text-[13.5px] font-medium text-white">
-                      acme-engineering
+                      personal repositories
                     </div>
                     <div className="text-[12px] text-[#636366]">
-                      Organization · 4 repositories selected
+                      Individual account · 4 repositories available
                     </div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-[#242424] text-[12px] font-mono text-white">
@@ -177,7 +134,7 @@ export function BotParadeStage() {
                   </span>
                 </div>
                 <div className="rounded-xl bg-[#121212] hairline p-3 font-mono text-[11.5px] text-[#8E8E93]">
-                  scopes: contents:read · metadata:read · pull_requests:read
+                  scopes: contents:read · metadata:read
                 </div>
               </div>
             )}
@@ -227,20 +184,20 @@ export function BotParadeStage() {
             {activeStage === 2 && (
               <div className="space-y-3 font-mono text-[12px]">
                 <div className="text-[#8E8E93] font-sans text-[12px]">
-                  AST Call Graph · HandleInvoiceWebhook
+                  RAG Hierarchy · payment-api
                 </div>
                 <div className="rounded-xl bg-[#121212] hairline p-3.5 space-y-2">
                   <div className="text-[#52D1B8]">
-                    gateway/webhook.go:42 → HandleInvoiceWebhook()
+                    repo/overview → Project architecture &amp; entry points
                   </div>
                   <div className="pl-4 text-[#D4D4D8]">
-                    ├─ store/redis_lock.go:18 → AcquireIdempotencyLock()
+                    ├─ internal/store/ → Caching &amp; lock helpers
                   </div>
                   <div className="pl-4 text-[#D4D4D8]">
-                    ├─ proto/billing.proto:18 → SettlementRequest
+                    ├─ store/redis_lock.go → AcquireIdempotencyLock()
                   </div>
                   <div className="pl-4 text-[#60A5FA]">
-                    └─ orders/retry_saga.go:102 → PublishToDeadLetter()
+                    └─ chunk #4 (lines 18–31) → Matched: SET NX EX atomic lock
                   </div>
                 </div>
               </div>
@@ -256,7 +213,7 @@ export function BotParadeStage() {
                 <div className="rounded-2xl bg-[#242424] hairline-subtle p-3.5 text-[13px] text-[#E5E5EA] leading-relaxed">
                   An atomic Redis SET NX lock runs in{" "}
                   <span className="font-mono text-[#60A5FA]">
-                    @gateway/webhook.go:44
+                    @gateway/settle.go:44
                   </span>{" "}
                   with a 24h TTL before enqueueing settlement jobs.
                 </div>

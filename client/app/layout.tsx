@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CodeAtlas — AI teammates for your codebase",
+  title: "CodeAtlas — Understand any codebase faster",
   description:
     "Index your GitHub repositories and chat with your codebase with verifiable commit-pinned citations.",
 };

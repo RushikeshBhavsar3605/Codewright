@@ -9,7 +9,7 @@ import { useLandingModals } from "@/components/features/landing/landing-modals";
 const NAV_ITEMS = [
   { id: "pipeline", label: "How it works" },
   { id: "capabilities", label: "Capabilities" },
-  { id: "teams", label: "Teams" },
+  { id: "use-cases", label: "Use cases" },
   { id: "security", label: "Security" },
 ] as const;
 
@@ -82,7 +82,7 @@ export function LandingHeader() {
             aria-hidden="true"
           />
           <span className="text-[12.5px] text-[#8E8E93] group-hover:text-white/80 transition-colors hidden sm:inline">
-            Your codebase teammate
+            Your codebase assistant
           </span>
         </Link>
 

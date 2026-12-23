@@ -9,7 +9,7 @@ import { useLandingModals } from "@/components/features/landing/landing-modals";
 import { useEffect, useState } from "react";
 
 export function LandingFooter() {
-  const { openOAuth, openDemo } = useLandingModals();
+  const { openOAuth } = useLandingModals();
   const [currentYear, setCurrentYear] = useState(2026);
 
   useEffect(() => {
@@ -24,13 +24,13 @@ export function LandingFooter() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-20">
         <div className="max-w-xl">
           <h2 className="text-[36px] sm:text-[48px] font-semibold leading-[1.06] tracking-editorial text-white mb-4">
-            Get started on your
+            Start exploring your
             <br />
-            own, or with your team.
+            next codebase.
           </h2>
           <p className="text-[15px] leading-relaxed text-[#8E8E93]">
-            Connect a GitHub repository and index it in seconds. Or talk to us
-            to configure GitHub Enterprise, SSO, and private VPC indexing.
+            Connect your GitHub account, select a repository, and start chatting
+            with Basic or Hierarchical RAG.
           </p>
         </div>
 
@@ -42,13 +42,12 @@ export function LandingFooter() {
           >
             Connect GitHub
           </button>
-          <button
-            type="button"
-            onClick={openDemo}
-            className="h-11 px-6 rounded-full bg-transparent border border-white/15 text-white text-[14px] font-medium hover:bg-white/[0.04] hover:border-white/25 transition-colors cursor-pointer"
+          <a
+            href="#pipeline"
+            className="h-11 px-6 rounded-full bg-transparent border border-white/15 text-white text-[14px] font-medium hover:bg-white/[0.04] hover:border-white/25 transition-colors cursor-pointer inline-flex items-center"
           >
-            Talk to our team
-          </button>
+            How it works
+          </a>
         </div>
       </div>
 
@@ -67,15 +66,13 @@ export function LandingFooter() {
             </div>
 
             <p className="text-[13px] leading-relaxed text-[#8E8E93] mb-5">
-              Index, trace, and reason across your repositories — in one place.
-              Commit-pinned citations for every answer.
+              Index and chat with your GitHub repositories in one place—powered
+              by Basic and Hierarchical RAG.
             </p>
 
             <p className="text-[12.5px] text-[#636366] mb-6">
               CodeAtlas runs on{" "}
-              <span className="text-white font-medium">Web</span>,{" "}
-              <span className="text-white font-medium">GitHub App</span>, and{" "}
-              <span className="text-white font-medium">MCP</span>.
+              <span className="text-white font-medium">the Web</span>.
             </p>
           </div>
 
@@ -122,7 +119,7 @@ export function LandingFooter() {
 
       {/* Bottom Legal Line */}
       <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#636366]">
-        <span>© {currentYear} CodeAtlas Inc. All rights reserved.</span>
+        <span>© {currentYear} CodeAtlas. All rights reserved.</span>
         <div className="flex items-center gap-5">
           <Link href="/terms" className="hover:text-white transition-colors">
             Terms

@@ -5,9 +5,9 @@ import { SignatureRule } from "@/components/brand/signature-rule";
 import { useLandingModals } from "@/components/features/landing/landing-modals";
 
 const INITIAL_QUEUE = [
-  { id: "q1", action: "Index", detail: "acme/payments-v2 (64 files)" },
-  { id: "q2", action: "Sync", detail: "acme/auth-service · main" },
-  { id: "q3", action: "Prune", detail: "Stale branch feature/v1-legacy" },
+  { id: "q1", action: "Index", detail: "payment-api (64 files)" },
+  { id: "q2", action: "Index", detail: "notes-web · 96 files" },
+  { id: "q3", action: "Index", detail: "cli-tool · 38 files" },
 ];
 
 export function SecuritySection() {
@@ -34,11 +34,11 @@ export function SecuritySection() {
       <div className="max-w-2xl mb-12">
         <div className="text-[12.5px] text-[#8E8E93] mb-3">Security</div>
         <h2 className="text-[36px] sm:text-[46px] font-semibold leading-[1.07] tracking-editorial text-white mb-4">
-          Clear security review with confidence.
+          Simple, privacy-first repo access.
         </h2>
         <p className="text-[15.5px] leading-relaxed text-[#8E8E93]">
-          Every Bot works inside the repository boundaries you set, with
-          isolated indexes and zero source-code training retention.
+          GitHub access stays read-only, and indexing is isolated to the
+          repositories and account scope you choose.
         </p>
       </div>
 
@@ -47,21 +47,21 @@ export function SecuritySection() {
         <div className="rounded-[28px] bg-[#141414] hairline p-6 flex flex-col justify-between min-h-[380px]">
           <div>
             <h3 className="text-[20px] font-semibold tracking-editorial text-white mb-2">
-              Isolated index per workspace
+              Isolated index per repo
             </h3>
             <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-6">
-              Every organization gets dedicated encrypted vector and AST storage
-              that no other tenant can touch.
+              Each repository uses indexing data scoped to your account and
+              repository selection.
             </p>
 
             <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4 space-y-3">
               <div className="text-[11px] text-[#636366]">
-                Workspace indexes · 3 active
+                Your indexed repos · 3 active
               </div>
               {[
-                { name: "acme/api-gateway", meta: "148 files · encrypted" },
-                { name: "acme/billing-core", meta: "142 files · encrypted" },
-                { name: "acme/auth-service", meta: "96 files · encrypted" },
+                { name: "payment-api", meta: "142 chunks · Hierarchical RAG" },
+                { name: "notes-web", meta: "96 chunks · Basic RAG" },
+                { name: "cli-tool", meta: "38 chunks · Hierarchical RAG" },
               ].map((item) => (
                 <div
                   key={item.name}
@@ -77,7 +77,7 @@ export function SecuritySection() {
           </div>
 
           <div className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1A1A1A] hairline-subtle text-[11.5px] text-[#8E8E93] self-start">
-            <span>Yours alone · zero cross-tenant leakage</span>
+            <span>Separate repository indexes · account scoped</span>
           </div>
         </div>
 
@@ -88,8 +88,8 @@ export function SecuritySection() {
               Source stays private &amp; read-only
             </h3>
             <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-6">
-              Short-lived GitHub OAuth tokens are scoped strictly to read
-              access, and your code never trains any model.
+              GitHub OAuth access is read-only and can be revoked directly from
+              GitHub.
             </p>
 
             <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4 space-y-3">
@@ -103,11 +103,11 @@ export function SecuritySection() {
                   note: "never writes",
                 },
                 {
-                  name: "LLM Inference",
-                  badge: "Zero-data",
-                  note: "never trained",
+                  name: "Account Scope",
+                  badge: "Individual",
+                  note: "per user",
                 },
-                { name: "KMS Keys", badge: "AES-256", note: "customer scoped" },
+                { name: "Indexing", badge: "On-demand", note: "manual" },
               ].map((row) => (
                 <div
                   key={row.name}
@@ -136,15 +136,17 @@ export function SecuritySection() {
         <div className="rounded-[28px] bg-[#141414] hairline p-6 flex flex-col justify-between min-h-[380px]">
           <div>
             <h3 className="text-[20px] font-semibold tracking-editorial text-white mb-2">
-              Approval before it indexes
+              On-demand manual indexing
             </h3>
             <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-6">
-              You control which repositories enter the index, when branches
-              sync, and when stale indexes are pruned.
+              Nothing runs in the background. You choose which public or private
+              repositories to index directly from your dashboard.
             </p>
 
             <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4 space-y-2.5 mb-3">
-              <div className="text-[11px] text-[#636366]">Needs a yes</div>
+              <div className="text-[11px] text-[#636366]">
+                Selected repository
+              </div>
               {queue.length === 0 ? (
                 <div className="text-[12.5px] text-[#4ADE80] py-2">
                   All queued actions reviewed.{" "}
@@ -178,10 +180,13 @@ export function SecuritySection() {
           {nextAction && (
             <div className="rounded-2xl bg-[#1F1F1F] border border-white/10 p-3.5 animate-swap">
               <div className="text-[11px] text-[#8E8E93] mb-1">
-                Index Bot asks
+                Repository selected
               </div>
               <div className="text-[12.5px] text-white mb-3 truncate">
                 {nextAction.action} {nextAction.detail}?
+              </div>
+              <div className="text-[11px] text-[#8E8E93] mb-3">
+                Mode: Hierarchical RAG
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -189,14 +194,14 @@ export function SecuritySection() {
                   onClick={() => handleDecision("approved")}
                   className="h-8 px-3.5 rounded-full bg-white text-[#0A0A0A] text-[12px] font-medium hover:bg-white/90 transition-colors cursor-pointer"
                 >
-                  ✓ Approve
+                  Index repo
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDecision("discarded")}
                   className="h-8 px-3.5 rounded-full bg-[#2A2A2A] text-[#A1A1AA] text-[12px] font-medium hover:text-white transition-colors cursor-pointer"
                 >
-                  Discard
+                  Cancel
                 </button>
               </div>
             </div>

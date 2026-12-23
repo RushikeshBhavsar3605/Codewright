@@ -1,25 +1,22 @@
-import { BotMascot } from "@/components/brand/bot-mascot";
 import { SignatureRule } from "@/components/brand/signature-rule";
 import { CASE_STUDIES } from "@/lib/constants/landing";
 
 export function CaseStudies() {
   return (
     <section
-      id="teams"
+      id="use-cases"
       className="w-full max-w-[1160px] mx-auto px-6 sm:px-8 py-20 sm:py-24"
     >
       <SignatureRule className="mb-10" />
 
       <div className="max-w-2xl mb-12">
-        <div className="text-[12.5px] text-[#8E8E93] mb-3">
-          Across engineering
-        </div>
+        <div className="text-[12.5px] text-[#8E8E93] mb-3">Use cases</div>
         <h2 className="text-[36px] sm:text-[46px] font-semibold leading-[1.07] tracking-editorial text-white mb-4">
-          Hand off lookups in every part of engineering.
+          Move faster across every codebase you read.
         </h2>
         <p className="text-[15.5px] leading-relaxed text-[#8E8E93]">
-          Start where context switching piles up. Here is how engineering teams
-          use CodeAtlas to clear what slows shipping down.
+          Built for individual developers, students, and builders exploring
+          unfamiliar repositories without endless grepping.
         </p>
       </div>
 
@@ -31,15 +28,8 @@ export function CaseStudies() {
           >
             {/* Left Narrative + Before/After Metrics */}
             <div className="lg:col-span-6">
-              <div className="flex items-center gap-2.5 mb-5">
-                <div className="flex items-center -space-x-1">
-                  {study.bots.map((botId) => (
-                    <BotMascot key={botId} botId={botId} className="w-6 h-6" />
-                  ))}
-                </div>
-                <span className="text-[13px] text-[#8E8E93]">
-                  {study.category}
-                </span>
+              <div className="text-[13px] text-[#8E8E93] mb-5">
+                {study.category}
               </div>
 
               <h3 className="text-[24px] sm:text-[28px] font-semibold tracking-editorial text-white leading-tight mb-3.5">
@@ -70,7 +60,7 @@ export function CaseStudies() {
               </div>
             </div>
 
-            {/* Right Nested Card + Floating Bot Callout */}
+            {/* Right nested repository context card */}
             <div className="lg:col-span-6 relative pb-12 sm:pb-10">
               <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-5">
                 <div className="text-[11.5px] text-[#636366] mb-3.5">
@@ -99,13 +89,9 @@ export function CaseStudies() {
                 </div>
               </div>
 
-              {/* Overlapping Floating Bot Callout */}
+              {/* Overlapping context callout */}
               <div className="absolute right-3 sm:right-5 bottom-0 max-w-[300px] sm:max-w-[320px] rounded-2xl bg-[#222222] border border-white/[0.12] px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
                 <div className="flex items-start gap-2.5">
-                  <BotMascot
-                    botId={study.calloutBot}
-                    className="w-5 h-5 mt-0.5"
-                  />
                   <div className="min-w-0">
                     <div className="text-[12.5px] font-medium text-white leading-tight mb-1">
                       {study.calloutName}
