@@ -126,12 +126,12 @@ export function RepoInspectorDrawer({
             </div>
             <div className="rounded-2xl bg-[#141414] hairline p-3.5">
               <div className="text-[11px] text-[#636366] mb-1">
-                Index Footprint
+                Indexed Files
               </div>
               <div className="text-[13px] font-mono text-white tabular-nums">
                 {repo.filesTotal > 0
                   ? `${repo.filesProcessed.toLocaleString()}/${repo.filesTotal.toLocaleString()} files`
-                  : "Not parsed yet"}
+                  : "Not indexed yet"}
               </div>
             </div>
           </div>

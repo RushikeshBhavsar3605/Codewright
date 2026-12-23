@@ -120,7 +120,7 @@ export function RepoCard({
 
         {isIndexing ? (
           <span className="text-[11.5px] font-mono text-[#636366]">
-            AST pipeline running...
+            Indexing files...
           </span>
         ) : isReady ? (
           <div className="flex items-center gap-1.5 shrink-0">

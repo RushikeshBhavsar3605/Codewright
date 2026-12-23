@@ -3,7 +3,6 @@
 import * as React from "react";
 import type { Repository } from "@/lib/api";
 import type { LayoutMode, VisibilityFilter } from "@/lib/constants/dashboard";
-import type { OwnerOption } from "@/components/features/dashboard/dashboard-header";
 
 interface CommandItem {
   id: string;
@@ -16,24 +15,20 @@ interface CommandItem {
 interface RepoCommandPaletteProps {
   open: boolean;
   repos: Repository[];
-  owners: OwnerOption[];
   onClose: () => void;
   onInspectRepo: (repoId: string) => void;
   onSetVisibility: (v: VisibilityFilter) => void;
   onSetLayout: (m: LayoutMode) => void;
-  onSelectOwner: (owner: string) => void;
   onSyncGitHub: () => void;
 }
 
 export function RepoCommandPalette({
   open,
   repos,
-  owners,
   onClose,
   onInspectRepo,
   onSetVisibility,
   onSetLayout,
-  onSelectOwner,
   onSyncGitHub,
 }: RepoCommandPaletteProps) {
   const [query, setQuery] = React.useState("");
@@ -106,13 +101,6 @@ export function RepoCommandPalette({
         hint: "List",
         action: () => onSetLayout("list"),
       },
-      ...owners.map(({ owner }) => ({
-        id: `owner-${owner}`,
-        group: "Account",
-        label: `Filter GitHub owner: ${owner}`,
-        hint: "Owner",
-        action: () => onSelectOwner(owner),
-      })),
       {
         id: "sync-github",
         group: "Sync",
@@ -129,16 +117,7 @@ export function RepoCommandPalette({
         item.group.toLowerCase().includes(q) ||
         item.hint.toLowerCase().includes(q),
     );
-  }, [
-    query,
-    repos,
-    owners,
-    onInspectRepo,
-    onSetVisibility,
-    onSetLayout,
-    onSelectOwner,
-    onSyncGitHub,
-  ]);
+  }, [query, repos, onInspectRepo, onSetVisibility, onSetLayout, onSyncGitHub]);
 
   if (!open) return null;
 
@@ -171,7 +150,7 @@ export function RepoCommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search repos, filter visibility, switch layout or owner..."
+            placeholder="Search repos, filter visibility, or switch layout..."
             className="w-full bg-transparent text-[13.5px] text-white placeholder-[#636366] focus:outline-none"
           />
           <span className="px-1.5 py-0.5 rounded bg-[#202020] text-[10.5px] font-mono text-[#636366]">

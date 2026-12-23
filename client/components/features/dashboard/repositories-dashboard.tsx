@@ -5,19 +5,15 @@ import { useRouter } from "next/navigation";
 import type { Repository } from "@/lib/api";
 import { useCurrentUser, useLogout } from "@/hooks/use-auth";
 import { useRefreshRepos, useRepos, useStartIndexing } from "@/hooks/use-repos";
-import { BotMascot } from "@/components/brand/bot-mascot";
 import { SignatureRule } from "@/components/brand/signature-rule";
-import {
-  DashboardHeader,
-  type OwnerOption,
-} from "@/components/features/dashboard/dashboard-header";
+import { Code2 } from "lucide-react";
+import { DashboardHeader } from "@/components/features/dashboard/dashboard-header";
 import { RepoToolbar } from "@/components/features/dashboard/repo-toolbar";
 import { RepoCard } from "@/components/features/dashboard/repo-card";
 import { RepoListRow } from "@/components/features/dashboard/repo-list-row";
 import { RepoInspectorDrawer } from "@/components/features/dashboard/repo-inspector-drawer";
 import { RepoCommandPalette } from "@/components/features/dashboard/repo-command-palette";
 import {
-  ALL_OWNERS_KEY,
   LAYOUT_STORAGE_KEY,
   getRepoChatUrl,
   type LayoutMode,
@@ -34,8 +30,6 @@ export function RepositoriesDashboard() {
   const refreshRepos = useRefreshRepos();
   const startIndexing = useStartIndexing();
 
-  const [selectedOwner, setSelectedOwner] =
-    React.useState<string>(ALL_OWNERS_KEY);
   const [layoutMode, setLayoutMode] = React.useState<LayoutMode>("smart");
   const [visibilityFilter, setVisibilityFilter] =
     React.useState<VisibilityFilter>("all");
@@ -143,36 +137,18 @@ export function RepositoriesDashboard() {
     [router],
   );
 
-  // Derive unique GitHub owners/orgs dynamically from real repos
-  const owners = React.useMemo<OwnerOption[]>(() => {
-    const counts = new Map<string, number>();
-    for (const r of repos) {
-      counts.set(r.owner, (counts.get(r.owner) ?? 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .map(([owner, count]) => ({ owner, count }))
-      .sort((a, b) => b.count - a.count);
-  }, [repos]);
-
-  const ownerScopedRepos = React.useMemo(() => {
-    if (selectedOwner === ALL_OWNERS_KEY) return repos;
-    return repos.filter((r) => r.owner === selectedOwner);
-  }, [repos, selectedOwner]);
-
   const stats = React.useMemo(() => {
-    const total = ownerScopedRepos.length;
-    const priv = ownerScopedRepos.filter((r) => r.isPrivate).length;
+    const total = repos.length;
+    const priv = repos.filter((r) => r.isPrivate).length;
     const pub = total - priv;
-    const indexed = ownerScopedRepos.filter(
-      (r) => r.indexStatus === "READY",
-    ).length;
+    const indexed = repos.filter((r) => r.indexStatus === "READY").length;
     return { total, pub, priv, indexed };
-  }, [ownerScopedRepos]);
+  }, [repos]);
 
   const filteredRepos = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const list = ownerScopedRepos.filter((r) => {
+    const list = repos.filter((r) => {
       if (visibilityFilter === "public" && r.isPrivate) return false;
       if (visibilityFilter === "private" && !r.isPrivate) return false;
       if (statusFilter === "indexed" && r.indexStatus !== "READY") return false;
@@ -202,7 +178,7 @@ export function RepositoriesDashboard() {
       if (aTime !== bTime) return bTime - aTime;
       return b.githubRepoId - a.githubRepoId;
     });
-  }, [ownerScopedRepos, visibilityFilter, statusFilter, searchQuery, sortBy]);
+  }, [repos, visibilityFilter, statusFilter, searchQuery, sortBy]);
 
   const readyRepos = React.useMemo(
     () => filteredRepos.filter((r) => r.indexStatus === "READY"),
@@ -222,15 +198,8 @@ export function RepositoriesDashboard() {
     <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-white/20 selection:text-white flex flex-col">
       <DashboardHeader
         user={user}
-        owners={owners}
-        selectedOwner={selectedOwner}
-        totalRepoCount={repos.length}
         isSyncing={refreshRepos.isPending}
         isLoggingOut={logout.isPending}
-        onSelectOwner={(owner) => {
-          setSelectedOwner(owner);
-          setActiveDrawerRepoId(null);
-        }}
         onResetFilters={handleResetFilters}
         onOpenCommandPalette={() => setCmdOpen(true)}
         onSyncGitHub={() => refreshRepos.mutate()}
@@ -243,15 +212,14 @@ export function RepositoriesDashboard() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex items-start gap-3.5">
               <div className="mt-0.5 shrink-0" aria-hidden="true">
-                <BotMascot botId="index" className="w-9 h-9" />
+                <Code2 className="w-9 h-9 text-[#A1A1AA]" aria-hidden="true" />
               </div>
               <div>
                 <h1 className="text-[26px] sm:text-[30px] font-semibold leading-[1.1] tracking-editorial text-white">
                   Repositories
                 </h1>
                 <p className="text-[13.5px] text-[#8E8E93] mt-1">
-                  Select GitHub repositories to index for commit-pinned codebase
-                  chat.
+                  Select GitHub repositories to index for codebase chat.
                 </p>
               </div>
             </div>
@@ -422,7 +390,7 @@ export function RepositoriesDashboard() {
                     </span>
                   </div>
                   <span className="text-[12px] text-[#636366]">
-                    Click Index to parse AST &amp; enable cited chat
+                    Click Index to enable chat for this repo
                   </span>
                 </div>
                 <div className="rounded-[22px] bg-[#141414] hairline overflow-hidden divide-y divide-white/[0.06]">
@@ -456,16 +424,11 @@ export function RepositoriesDashboard() {
 
       <RepoCommandPalette
         open={cmdOpen}
-        repos={ownerScopedRepos}
-        owners={owners}
+        repos={repos}
         onClose={() => setCmdOpen(false)}
         onInspectRepo={setActiveDrawerRepoId}
         onSetVisibility={setVisibilityFilter}
         onSetLayout={handleLayoutChange}
-        onSelectOwner={(owner) => {
-          setSelectedOwner(owner);
-          setActiveDrawerRepoId(null);
-        }}
         onSyncGitHub={() => refreshRepos.mutate()}
       />
     </div>

@@ -3,21 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import type { User } from "@/lib/api";
-import { ALL_OWNERS_KEY } from "@/lib/constants/dashboard";
-
-export interface OwnerOption {
-  owner: string;
-  count: number;
-}
 
 interface DashboardHeaderProps {
   user: User | undefined;
-  owners: OwnerOption[];
-  selectedOwner: string;
-  totalRepoCount: number;
   isSyncing: boolean;
   isLoggingOut: boolean;
-  onSelectOwner: (owner: string) => void;
   onResetFilters: () => void;
   onOpenCommandPalette: () => void;
   onSyncGitHub: () => void;
@@ -26,20 +16,14 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({
   user,
-  owners,
-  selectedOwner,
-  totalRepoCount,
   isSyncing,
   isLoggingOut,
-  onSelectOwner,
   onResetFilters,
   onOpenCommandPalette,
   onSyncGitHub,
   onLogout,
 }: DashboardHeaderProps) {
-  const [openMenu, setOpenMenu] = React.useState<"org" | "profile" | null>(
-    null,
-  );
+  const [openMenu, setOpenMenu] = React.useState<"profile" | null>(null);
   const headerRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
@@ -59,13 +43,6 @@ export function DashboardHeader({
     };
   }, []);
 
-  const ownerDisplayLabel =
-    selectedOwner === ALL_OWNERS_KEY
-      ? owners.length === 1
-        ? owners[0].owner
-        : (user?.githubUsername ?? "all-accounts")
-      : selectedOwner;
-
   const initials = (user?.displayName || user?.githubUsername || "CA")
     .slice(0, 2)
     .toUpperCase();
@@ -80,7 +57,7 @@ export function DashboardHeader({
       className="sticky top-0 z-40 h-14 w-full bg-[#0A0A0A]/80 backdrop-blur-md border-b border-white/[0.08]"
     >
       <div className="w-full max-w-[1020px] mx-auto px-6 h-full flex items-center justify-between gap-3">
-        {/* Left: CODEATLAS Wordmark + Divider + Owner/Org Switcher */}
+        {/* Left: CODEATLAS Wordmark */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/dashboard"
@@ -89,105 +66,6 @@ export function DashboardHeader({
           >
             CODEATLAS
           </Link>
-
-          <span
-            className="h-3.5 w-[1px] bg-white/15 shrink-0"
-            aria-hidden="true"
-          />
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() =>
-                setOpenMenu((prev) => (prev === "org" ? null : "org"))
-              }
-              aria-expanded={openMenu === "org"}
-              className="h-7 px-2.5 rounded-full bg-[#141414] hover:bg-[#1A1A1A] hairline flex items-center gap-1.5 text-[12px] text-white/90 transition-colors cursor-pointer"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#52D1B8]" />
-              <span className="font-mono text-[11.5px] max-w-[140px] truncate">
-                {ownerDisplayLabel}
-              </span>
-              <svg
-                className="w-3 h-3 text-[#8E8E93]"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-
-            {openMenu === "org" && (
-              <div className="absolute left-0 top-9 z-50 w-56 rounded-2xl bg-[#141414] hairline-strong p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.85)] animate-swap">
-                <div className="px-2.5 py-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#636366]">
-                  GitHub Account
-                </div>
-
-                {owners.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectOwner(ALL_OWNERS_KEY);
-                      setOpenMenu(null);
-                    }}
-                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12.5px] hover:bg-[#202020] transition-colors cursor-pointer ${
-                      selectedOwner === ALL_OWNERS_KEY
-                        ? "text-white"
-                        : "text-[#8E8E93] hover:text-white"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="font-mono">all-accounts</span>
-                      <span className="text-[11px] font-mono text-[#636366] tabular-nums">
-                        {totalRepoCount}
-                      </span>
-                    </span>
-                    {selectedOwner === ALL_OWNERS_KEY && (
-                      <span className="text-[#52D1B8] text-[11px] font-mono">
-                        Active
-                      </span>
-                    )}
-                  </button>
-                )}
-
-                {owners.map(({ owner, count }) => {
-                  const isActive =
-                    selectedOwner === owner ||
-                    (selectedOwner === ALL_OWNERS_KEY && owners.length === 1);
-                  return (
-                    <button
-                      key={owner}
-                      type="button"
-                      onClick={() => {
-                        onSelectOwner(owner);
-                        setOpenMenu(null);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12.5px] hover:bg-[#202020] transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-white"
-                          : "text-[#8E8E93] hover:text-white"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono truncate">{owner}</span>
-                        <span className="text-[11px] font-mono text-[#636366] tabular-nums shrink-0">
-                          {count}
-                        </span>
-                      </span>
-                      {isActive && (
-                        <span className="text-[#52D1B8] text-[11px] font-mono shrink-0">
-                          Active
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
         </div>
 
         {/* Right: ⌘K Trigger, Sync GitHub, Account Menu */}
@@ -274,7 +152,7 @@ export function DashboardHeader({
                     @{user?.githubUsername ?? "account"}
                   </div>
                   <div className="text-[11px] font-mono text-[#52D1B8] mt-0.5">
-                    GitHub OAuth · Read-only
+                    Personal GitHub account
                   </div>
                 </div>
                 <a

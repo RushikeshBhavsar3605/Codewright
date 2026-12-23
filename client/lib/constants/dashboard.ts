@@ -6,7 +6,6 @@ export type StatusFilter = "all" | "indexed" | "unindexed";
 export type SortOption = "recent" | "name" | "indexed";
 
 export const LAYOUT_STORAGE_KEY = "codeatlas_repo_layout";
-export const ALL_OWNERS_KEY = "__all__";
 
 export const LANG_COLORS: Record<string, string> = {
   Go: "#00ADD8",
@@ -62,7 +61,7 @@ export function formatRelativeTime(isoDate: string | null): string {
 export function getIndexingStageLabel(
   repo: Pick<Repository, "filesProcessed" | "filesTotal">,
 ): string {
-  if (!repo.filesTotal) return "Fetching git tree & parsing AST...";
-  if (repo.filesProcessed >= repo.filesTotal) return "Finalizing embeddings...";
+  if (!repo.filesTotal) return "Fetching repository files...";
+  if (repo.filesProcessed >= repo.filesTotal) return "Preparing context...";
   return `Indexing ${repo.filesProcessed.toLocaleString()} / ${repo.filesTotal.toLocaleString()} files...`;
 }

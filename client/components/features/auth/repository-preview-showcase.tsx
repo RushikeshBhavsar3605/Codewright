@@ -2,18 +2,16 @@
 
 import * as React from "react";
 import {
-  PREVIEW_MODES,
   PREVIEW_REPOSITORIES,
-  type PreviewModeId,
+  type PreviewRepoName,
 } from "@/lib/constants/login-preview";
 
 export function RepositoryPreviewShowcase() {
-  const [activeMode, setActiveMode] =
-    React.useState<PreviewModeId>("hierarchical");
-
-  const activeModeName =
-    PREVIEW_MODES.find((mode) => mode.id === activeMode)?.name ??
-    "Hierarchical";
+  const [activeRepoName, setActiveRepoName] =
+    React.useState<PreviewRepoName>("payment-api");
+  const activeRepo =
+    PREVIEW_REPOSITORIES.find((repo) => repo.name === activeRepoName) ??
+    PREVIEW_REPOSITORIES[0];
 
   return (
     <section className="lg:col-span-7 w-full">
@@ -21,17 +19,17 @@ export function RepositoryPreviewShowcase() {
         <div
           className="grid grid-cols-3 gap-2 sm:gap-2.5 mb-5"
           role="tablist"
-          aria-label="Repository chat modes"
+          aria-label="Choose a repository preview"
         >
-          {PREVIEW_MODES.map((mode) => {
-            const isActive = mode.id === activeMode;
+          {PREVIEW_REPOSITORIES.map((repo) => {
+            const isActive = repo.name === activeRepoName;
             return (
               <button
-                key={mode.id}
+                key={repo.name}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveMode(mode.id)}
+                onClick={() => setActiveRepoName(repo.name)}
                 className={`group flex flex-col items-center gap-2 p-2.5 sm:p-3 rounded-2xl transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#202020] border border-white/15"
@@ -48,7 +46,7 @@ export function RepositoryPreviewShowcase() {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d={mode.icon} />
+                  <path d={repo.icon} />
                 </svg>
                 <span
                   className={`text-[11px] font-medium truncate max-w-full ${
@@ -57,7 +55,7 @@ export function RepositoryPreviewShowcase() {
                       : "text-[#8E8E93] group-hover:text-white/80"
                   }`}
                 >
-                  {mode.name}
+                  {repo.name}
                 </span>
               </button>
             );
@@ -77,14 +75,16 @@ export function RepositoryPreviewShowcase() {
               >
                 <path d="M5 5h14v14H5zM8 9h8M8 12h5M8 15h8" />
               </svg>
-              <span>payment-api · {activeModeName}</span>
+              <span>
+                {activeRepo.name} · {activeRepo.branch}
+              </span>
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex justify-end animate-swap">
               <div className="relative max-w-[85%] rounded-full bg-white text-[#0A0A0A] px-4 py-2 text-[13px] font-medium leading-snug">
-                How are webhook retries handled in this repo?
+                {activeRepo.question}
               </div>
             </div>
 
@@ -94,9 +94,7 @@ export function RepositoryPreviewShowcase() {
 
             <div className="flex justify-start animate-swap">
               <div className="max-w-[92%] rounded-2xl bg-[#242424] hairline-subtle px-4 py-3 text-[13px] text-[#E5E5EA] leading-[1.58]">
-                Webhook retries are guarded by a Redis lock in
-                gateway/webhook.go (lines 42–68) with a 24h TTL before retrying
-                failed jobs.
+                {activeRepo.answer}
               </div>
             </div>
           </div>
@@ -139,10 +137,12 @@ export function RepositoryPreviewShowcase() {
               </svg>
               <div className="min-w-0">
                 <div className="text-[12.5px] font-medium text-white leading-tight mb-1">
-                  Hierarchical RAG
+                  Context retrieved
                 </div>
                 <p className="text-[12px] text-[#8E8E93] leading-snug">
-                  3 relevant code chunks retrieved from payment-api.
+                  {activeRepo.status === "Indexed"
+                    ? `3 relevant chunks matched in ${activeRepo.name}.`
+                    : `Index ${activeRepo.name} to retrieve relevant chunks.`}
                 </p>
               </div>
             </div>

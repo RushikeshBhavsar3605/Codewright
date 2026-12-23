@@ -5,7 +5,7 @@ import LoginClient from "./login-client";
 export const metadata: Metadata = {
   title: "Sign in — CodeAtlas",
   description:
-    "Connect your GitHub repositories, index them on demand with Basic or Hierarchical RAG, and ask grounded questions in your browser.",
+    "Connect your GitHub repositories, index them on demand, and ask grounded questions in your browser.",
 };
 
 export default function LoginPage() {

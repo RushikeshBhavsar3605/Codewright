@@ -12,8 +12,8 @@ export function AuthPanel() {
 
       {/* Signature Two-Tone Editorial Subtitle */}
       <p className="text-[15.5px] leading-[1.58] text-[#8E8E93] mb-8">
-        Connect your GitHub repositories, index them on demand with Basic or
-        Hierarchical RAG, and ask grounded questions in your browser.
+        Connect your GitHub repositories, index them on demand, and ask grounded
+        questions in your browser.
       </p>
 
       {/* Interactive GitHub OAuth */}
