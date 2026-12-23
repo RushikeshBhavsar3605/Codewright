@@ -69,7 +69,7 @@ export function buildGitHubPermalink(
   const baseUrl = repo.htmlUrl
     ? repo.htmlUrl.replace(/\/$/, "")
     : `https://github.com/${repo.fullName}`;
-  const ref = citation.commitSha || repo.defaultBranch || "main";
+  const ref = repo.defaultBranch || "main";
   const lineHash =
     citation.startLine != null
       ? citation.endLine != null && citation.endLine !== citation.startLine

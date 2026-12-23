@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import type { Repository } from "@/lib/api";
-import { BotMascot } from "@/components/brand/bot-mascot";
+import logo from "@/app/logo.svg";
 import { getStarterPromptsForRepo } from "@/lib/constants/chat";
 
 interface ChatEmptyStateProps {
@@ -10,8 +11,6 @@ interface ChatEmptyStateProps {
   onPickFile: (filePath: string) => void;
   onSendStarter: (prompt: string) => void;
 }
-
-const EMPTY_MASCOTS = ["index", "citation", "graph"] as const;
 
 export function ChatEmptyState({
   repo,
@@ -24,25 +23,22 @@ export function ChatEmptyState({
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center py-10 animate-swap">
-      {/* 3 Geometric Bot Mascots */}
-      <div className="flex items-center -space-x-2 mb-6" aria-hidden="true">
-        {EMPTY_MASCOTS.map((botId) => (
-          <div
-            key={botId}
-            className="mascot-badge w-10 h-10 rounded-full ring-2 ring-[#FAFAFA] dark:ring-[#0A0A0A] flex items-center justify-center"
-          >
-            <BotMascot botId={botId} className="w-10 h-10" />
-          </div>
-        ))}
-      </div>
+      <Image
+        src={logo}
+        alt=""
+        width={40}
+        height={40}
+        className="mb-6"
+        aria-hidden="true"
+      />
 
       <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#111111] dark:text-white text-center leading-tight">
         Chat with your indexed codebase.
       </h1>
 
       <p className="text-[14px] text-[#636366] dark:text-[#8E8E93] text-center max-w-lg mx-auto mt-3 leading-relaxed">
-        Every answer runs live AST symbol lookup and pins claims to exact Git
-        commit SHAs and line ranges.
+        Ask questions about this repository and get answers grounded in your
+        indexed code.
       </p>
 
       {/* Progressive File Chips (renders automatically once GET /api/repos/{id}/files is implemented) */}

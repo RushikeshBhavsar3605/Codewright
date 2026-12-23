@@ -157,7 +157,7 @@ export function useRepoFiles(repositoryId: string) {
 }
 
 /**
- * Progressive commit-pinned file snippet fetcher for CitationEvidenceCard.
+ * Progressive file snippet fetcher for CitationEvidenceCard.
  * Silently returns null if GET /api/repos/{id}/file is not yet implemented.
  */
 export function useCitationSnippet(
@@ -264,13 +264,13 @@ export function useStreamChat(sessionId: string | null) {
               ],
             );
           },
-          onReasoning: (stage) => {
-            setReasoningStage(stage);
+          onReasoning: () => {
+            setReasoningStage("Searching indexed context...");
           },
           onToolCall: (toolCall) => {
             collectedToolCalls.push(toolCall);
             setLiveToolCalls((prev) => [...prev, toolCall]);
-            setReasoningStage(`Reasoning... ${toolCall.name}`);
+            setReasoningStage("Retrieving relevant code...");
           },
           onToken: (token) => {
             streamTextRef.current += token;

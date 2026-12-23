@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { ChatSession, Repository, User } from "@/lib/api";
-import { BotMascot } from "@/components/brand/bot-mascot";
+import logo from "@/app/logo.svg";
 import { SignatureRule } from "@/components/brand/signature-rule";
-import { getLanguageColor } from "@/lib/constants/dashboard";
 import {
   HISTORY_GROUP_ORDER,
   formatShortRelativeTime,
@@ -130,14 +130,14 @@ export function ChatSidebar({
             : "-translate-x-6 scale-[0.975] opacity-0 invisible pointer-events-none"
         }`}
       >
-        {/* Top Header: Mini Mint Teal Index Bot + CODEATLAS + Circular Collapse Button */}
+        {/* Top Header: CodeAtlas mark + wordmark + sidebar control */}
         <div className="h-14 px-4 flex items-center justify-between shrink-0">
           <button
             type="button"
             onClick={onNewThread}
             className="flex items-center gap-2.5 group cursor-pointer"
           >
-            <BotMascot botId="index" className="w-6 h-6" />
+            <Image src={logo} alt="" width={24} height={24} />
             <span className="text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#111111] dark:text-white group-hover:opacity-90 transition-opacity">
               CODEATLAS
             </span>
@@ -304,7 +304,6 @@ export function ChatSidebar({
                   const isActive = session.id === activeSessionId;
                   const repo = reposById.get(session.repositoryId);
                   const shortRepo = repo?.name ?? "repository";
-                  const dotColor = getLanguageColor(repo?.language ?? null);
 
                   return (
                     <div
@@ -328,7 +327,9 @@ export function ChatSidebar({
                         <div className="flex items-center gap-2">
                           <span
                             className="w-1.5 h-1.5 rounded-full shrink-0"
-                            style={{ backgroundColor: dotColor }}
+                            style={{
+                              backgroundColor: isActive ? "#3FA676" : "#8E8E93",
+                            }}
                           />
                           <span className="text-[12.5px] font-medium truncate leading-snug">
                             {session.title}
@@ -343,7 +344,7 @@ export function ChatSidebar({
                         <span className="font-mono text-[10px] text-[#8E8E93] dark:text-[#636366] tabular-nums group-hover:opacity-0 transition-opacity">
                           {formatShortRelativeTime(session.createdAt)}
                         </span>
-                        <button
+                        {/* <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -364,7 +365,7 @@ export function ChatSidebar({
                             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
                             <path d="M10 11v6M14 11v6" />
                           </svg>
-                        </button>
+                        </button> */}
                       </div>
                     </div>
                   );

@@ -36,10 +36,14 @@ export function ChatWorkspace({ repoId }: ChatWorkspaceProps) {
     [detailRepo, allRepos, repoId],
   );
 
-  const indexedRepos = React.useMemo(
-    () => allRepos.filter((r) => r.indexStatus === "READY"),
-    [allRepos],
-  );
+  const indexedRepos = React.useMemo(() => {
+    const username = user?.githubUsername.toLowerCase();
+    if (!username) return [];
+    return allRepos.filter(
+      (repo) =>
+        repo.indexStatus === "READY" && repo.owner.toLowerCase() === username,
+    );
+  }, [allRepos, user?.githubUsername]);
 
   const reposById = React.useMemo(() => {
     const map = new Map<string, Repository>();
@@ -251,6 +255,7 @@ export function ChatWorkspace({ repoId }: ChatWorkspaceProps) {
         <ChatHeader
           activeRepo={activeRepo}
           indexedRepos={indexedRepos}
+          isSidebarOpen={isSidebarOpen}
           onSwitchRepo={handleSwitchRepo}
           onNewThread={handleNewThread}
         />
@@ -316,7 +321,7 @@ export function ChatWorkspace({ repoId }: ChatWorkspaceProps) {
                             >
                               <div className="flex items-center justify-between">
                                 <span className="text-[#0F766E] dark:text-[#52D1B8] font-medium">
-                                  {t.name}
+                                  Context retrieval
                                 </span>
                                 {t.ms != null && (
                                   <span className="text-[#8E8E93] dark:text-[#636366] tabular-nums">

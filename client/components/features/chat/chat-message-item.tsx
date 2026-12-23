@@ -70,9 +70,11 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
             className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12px] hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors cursor-pointer disabled:cursor-default"
           >
             <span className="text-[#636366] dark:text-[#8E8E93] font-mono tabular-nums">
-              {elapsedLabel ? `Reasoned for ${elapsedLabel}` : "AST lookup"}
+              {elapsedLabel
+                ? `Reasoned for ${elapsedLabel}`
+                : "Retrieving relevant code..."}
               {tools.length > 0
-                ? ` · ${tools.length} ${tools.length === 1 ? "AST call" : "AST calls"}`
+                ? ` · ${tools.length} ${tools.length === 1 ? "retrieval step" : "retrieval steps"}`
                 : ""}
             </span>
             {tools.length > 0 && (
@@ -99,7 +101,7 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#0F766E] dark:text-[#52D1B8] font-medium">
-                      {t.name}
+                      Context retrieval
                     </span>
                     {t.ms != null && (
                       <span className="text-[#8E8E93] dark:text-[#636366] tabular-nums">
@@ -149,11 +151,6 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
                 }`}
               >
                 <span>{key}</span>
-                {cite.commitSha && (
-                  <span className="text-[#8E8E93] dark:text-[#636366]">
-                    @{cite.commitSha.slice(0, 7)}
-                  </span>
-                )}
               </button>
             );
           })}
@@ -183,7 +180,6 @@ export function ChatMessageItem({ message, repo }: ChatMessageItemProps) {
           repo={repo}
           citation={activeCitation}
           onClose={() => setActiveCitation(null)}
-          onSelectGraphCitation={(next) => setActiveCitation(next)}
         />
       )}
     </article>

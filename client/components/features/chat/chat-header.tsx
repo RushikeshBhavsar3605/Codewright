@@ -8,6 +8,7 @@ import { getLanguageColor } from "@/lib/constants/dashboard";
 interface ChatHeaderProps {
   activeRepo: Repository | undefined;
   indexedRepos: Repository[];
+  isSidebarOpen: boolean;
   onSwitchRepo: (repo: Repository) => void;
   onNewThread: () => void;
 }
@@ -15,6 +16,7 @@ interface ChatHeaderProps {
 export function ChatHeader({
   activeRepo,
   indexedRepos,
+  isSidebarOpen,
   onSwitchRepo,
   onNewThread,
 }: ChatHeaderProps) {
@@ -129,14 +131,15 @@ export function ChatHeader({
             )}
           </div>
 
-          {/* Right: + New thread Pill */}
-          <button
-            type="button"
-            onClick={onNewThread}
-            className="h-8 px-3.5 rounded-full bg-[#F4F4F6] hover:bg-[#EAEAEF] dark:bg-[#151515] dark:hover:bg-[#1E1E1E] border border-black/10 hover:border-black/20 dark:border-white/10 dark:hover:border-white/20 text-[12.5px] font-medium text-[#111111] dark:text-[#E5E5EA] dark:hover:text-white transition-colors cursor-pointer shrink-0"
-          >
-            + New thread
-          </button>
+          {!isSidebarOpen && (
+            <button
+              type="button"
+              onClick={onNewThread}
+              className="h-8 px-3.5 rounded-full bg-[#F4F4F6] hover:bg-[#EAEAEF] dark:bg-[#151515] dark:hover:bg-[#1E1E1E] border border-black/10 hover:border-black/20 dark:border-white/10 dark:hover:border-white/20 text-[12.5px] font-medium text-[#111111] dark:text-[#E5E5EA] dark:hover:text-white transition-colors cursor-pointer shrink-0"
+            >
+              + New thread
+            </button>
+          )}
         </div>
 
         <SignatureRule />
