@@ -97,7 +97,7 @@ export function LandingModalProvider({
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[12px] font-bold tracking-[0.06em] uppercase text-white">
-                    CODEATLAS · GITHUB OAUTH
+                    CODEWRIGHT · GITHUB OAUTH
                   </span>
                   <button
                     type="button"
@@ -162,7 +162,7 @@ export function LandingModalProvider({
                 </div>
 
                 <h3 className="text-[22px] font-semibold tracking-editorial text-white mb-2">
-                  Explore CodeAtlas
+                  Explore Codewright
                 </h3>
                 <p className="text-[13.5px] text-[#8E8E93] leading-relaxed mb-5">
                   See how repository indexing and grounded chat use RAG

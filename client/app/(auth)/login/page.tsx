@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import LoginClient from "./login-client";
 
 export const metadata: Metadata = {
-  title: "Sign in — CodeAtlas",
+  title: "Sign in — Codewright",
   description:
     "Connect your GitHub repositories, index them on demand, and ask grounded questions in your browser.",
 };

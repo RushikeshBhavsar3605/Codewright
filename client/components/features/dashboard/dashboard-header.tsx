@@ -57,14 +57,14 @@ export function DashboardHeader({
       className="sticky top-0 z-40 h-14 w-full bg-[#0A0A0A]/80 backdrop-blur-md border-b border-white/[0.08]"
     >
       <div className="w-full max-w-[1020px] mx-auto px-6 h-full flex items-center justify-between gap-3">
-        {/* Left: CODEATLAS Wordmark */}
+        {/* Left: CODEWRIGHT Wordmark */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/dashboard"
             onClick={onResetFilters}
             className="text-[12.5px] font-bold tracking-[0.06em] uppercase text-white hover:opacity-90 transition-opacity shrink-0"
           >
-            CODEATLAS
+            CODEWRIGHT
           </Link>
         </div>
 

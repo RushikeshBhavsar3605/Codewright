@@ -18,7 +18,7 @@ export function MarkdownRenderer({
   isStreaming = false,
 }: MarkdownRendererProps) {
   return (
-    <div className="codeatlas-prose text-[14px] leading-[1.68] text-[#27272A] dark:text-[#E5E5EA] space-y-3 overflow-x-hidden">
+    <div className="codewright-prose text-[14px] leading-[1.68] text-[#27272A] dark:text-[#E5E5EA] space-y-3 overflow-x-hidden">
       <Streamdown
         plugins={plugins}
         mode={isStreaming ? "streaming" : "static"}

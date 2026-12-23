@@ -75,7 +75,7 @@ export function LandingHeader() {
             className="shrink-0"
           />
           <span className="text-[12.5px] font-bold tracking-[0.06em] uppercase text-white">
-            CODEATLAS
+            CODEWRIGHT
           </span>
           <span
             className="h-3.5 w-[1px] bg-white/15 hidden sm:inline-block"

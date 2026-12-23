@@ -67,7 +67,7 @@ export function HowItWorks() {
         <div
           className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-7"
           role="tablist"
-          aria-label="CodeAtlas Pipeline Stages"
+          aria-label="Codewright Pipeline Stages"
         >
           {PIPELINE_STAGES.map((item, idx) => {
             const isActive = idx === activeStage;

@@ -4,7 +4,7 @@ export function AuthPermissionsCard() {
   return (
     <div className="rounded-2xl bg-[#141414] hairline p-5 mb-6">
       <div className="text-[12px] font-medium text-[#8E8E93] mb-3.5">
-        How CodeAtlas uses GitHub
+        How Codewright uses GitHub
       </div>
       <ul className="space-y-3">
         {LOGIN_GITHUB_PERMISSIONS.map((item) => (

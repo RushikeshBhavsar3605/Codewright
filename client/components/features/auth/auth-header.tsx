@@ -19,7 +19,7 @@ export function AuthHeader() {
             className="shrink-0"
           />
           <span className="text-[13px] font-bold tracking-[0.06em] uppercase text-white">
-            CODEATLAS
+            CODEWRIGHT
           </span>
           <span className="h-3.5 w-[1px] bg-white/15" aria-hidden="true" />
           <span className="text-[13px] text-[#8E8E93] group-hover:text-white/80 transition-colors hidden sm:inline">

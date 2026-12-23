@@ -29,13 +29,13 @@ export function CapabilitiesBento() {
       <SignatureRule className="mb-10" />
       <div className="max-w-2xl mb-12">
         <div className="text-[12.5px] text-[#8E8E93] mb-3">
-          What CodeAtlas can do
+          What Codewright can do
         </div>
         <h2 className="text-[36px] sm:text-[46px] font-semibold leading-[1.07] tracking-editorial text-white mb-4">
           Everything you need to read any codebase.
         </h2>
         <p className="text-[15.5px] leading-relaxed text-[#8E8E93]">
-          Index repositories on demand and chat normally while CodeAtlas
+          Index repositories on demand and chat normally while Codewright
           retrieves the right context internally.
         </p>
       </div>
@@ -47,7 +47,7 @@ export function CapabilitiesBento() {
               Internal Basic &amp; Hierarchical RAG
             </h3>
             <p className="text-[14px] text-[#8E8E93] leading-relaxed">
-              Chat normally in one thread—CodeAtlas combines Basic and
+              Chat normally in one thread—Codewright combines Basic and
               Hierarchical RAG internally to pull exact snippets and broader
               folder context.
             </p>
@@ -69,8 +69,8 @@ export function CapabilitiesBento() {
               Every repo gets its own RAG index
             </h3>
             <p className="text-[14px] text-[#8E8E93] leading-relaxed">
-              Click a layer below to see how CodeAtlas retrieves relevant chunks
-              and summaries instead of guessing.
+              Click a layer below to see how Codewright retrieves relevant
+              chunks and summaries instead of guessing.
             </p>
           </div>
           <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4">

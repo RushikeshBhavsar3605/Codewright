@@ -130,7 +130,7 @@ export function ChatSidebar({
             : "-translate-x-6 scale-[0.975] opacity-0 invisible pointer-events-none"
         }`}
       >
-        {/* Top Header: CodeAtlas mark + wordmark + sidebar control */}
+        {/* Top Header: Codewright mark + wordmark + sidebar control */}
         <div className="h-14 px-4 flex items-center justify-between shrink-0">
           <button
             type="button"
@@ -139,7 +139,7 @@ export function ChatSidebar({
           >
             <Image src={logo} alt="" width={24} height={24} />
             <span className="text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#111111] dark:text-white group-hover:opacity-90 transition-opacity">
-              CODEATLAS
+              Codewright
             </span>
           </button>
 

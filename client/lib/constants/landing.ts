@@ -165,6 +165,6 @@ export const FOOTER_COLUMNS = [
   },
   {
     heading: "Company",
-    links: ["About CodeAtlas", "Blog", "Contact"],
+    links: ["About Codewright", "Blog", "Contact"],
   },
 ];

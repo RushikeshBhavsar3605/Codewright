@@ -5,7 +5,7 @@ export type VisibilityFilter = "all" | "public" | "private";
 export type StatusFilter = "all" | "indexed" | "unindexed";
 export type SortOption = "recent" | "name" | "indexed";
 
-export const LAYOUT_STORAGE_KEY = "codeatlas_repo_layout";
+export const LAYOUT_STORAGE_KEY = "codewright_repo_layout";
 
 export const LANG_COLORS: Record<string, string> = {
   Go: "#00ADD8",

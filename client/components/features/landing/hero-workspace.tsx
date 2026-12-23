@@ -236,7 +236,7 @@ const PREVIEW_THREADS: PreviewThread[] = [
   },
 ];
 
-function CodeAtlasMark({ className = "w-4 h-4" }: { className?: string }) {
+function CodewrightMark({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -245,7 +245,7 @@ function CodeAtlasMark({ className = "w-4 h-4" }: { className?: string }) {
       width="16"
       height="16"
       role="img"
-      aria-label="CodeAtlas core ring badge"
+      aria-label="Codewright core ring badge"
     >
       <circle cx="64" cy="64" r="56" fill="#0A0A0A" />
       <path
@@ -318,9 +318,9 @@ export function HeroWorkspace() {
           <aside className="w-full lg:w-[252px] shrink-0 rounded-2xl bg-[#141416] border border-white/[0.08] p-3 flex flex-col">
             <div className="flex items-center justify-between px-1 mb-3">
               <div className="flex items-center gap-2 text-white">
-                <CodeAtlasMark className="w-4 h-4 text-white" />
+                <CodewrightMark className="w-4 h-4 text-white" />
                 <span className="text-[11.5px] font-semibold tracking-[0.14em] uppercase">
-                  CODEATLAS
+                  Codewright
                 </span>
               </div>
               <span
@@ -591,9 +591,9 @@ export function HeroWorkspace() {
                   </div>
                 </div>
               ) : (
-                /* Empty Thread View matching actual CodeAtlas empty state */
+                /* Empty Thread View matching actual Codewright empty state */
                 <div className="py-10 sm:py-14 flex flex-col items-center text-center animate-swap">
-                  <CodeAtlasMark className="w-7 h-7 text-white mb-4" />
+                  <CodewrightMark className="w-7 h-7 text-white mb-4" />
                   <h3 className="text-[22px] sm:text-[24px] font-semibold text-white tracking-tight mb-2">
                     Chat with your indexed codebase.
                   </h3>

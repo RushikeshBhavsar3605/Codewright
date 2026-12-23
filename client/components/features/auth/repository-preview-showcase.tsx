@@ -50,7 +50,7 @@ export function RepositoryPreviewShowcase() {
           })}
         </div>
 
-        {/* Chat Preview matching actual CodeAtlas chat UI */}
+        {/* Chat Preview matching actual Codewright chat UI */}
         <div className="rounded-2xl bg-[#0A0A0A] border border-white/[0.08] p-4 sm:p-5 mb-4">
           <div className="relative flex items-center justify-between border-b border-white/[0.07] pb-3 mb-4">
             <span className="absolute bottom-0 left-0 w-3.5 h-[2px] bg-white/80" />

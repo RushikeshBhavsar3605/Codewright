@@ -7,7 +7,7 @@ export function AuthPanel() {
     <section className="lg:col-span-5 flex flex-col justify-center max-w-[440px] w-full mx-auto lg:mx-0">
       {/* Display Headline */}
       <h1 className="text-[36px] sm:text-[42px] font-semibold leading-[1.08] tracking-editorial text-white mb-4">
-        Sign in to CodeAtlas.
+        Sign in to Codewright.
       </h1>
 
       {/* Signature Two-Tone Editorial Subtitle */}
@@ -25,7 +25,7 @@ export function AuthPanel() {
       {/* TODO: Add /terms and /privacy pages; these links currently resolve to not-found. */}
       {/* Quiet Legal Footer */}
       <p className="text-[12px] text-[#636366] leading-relaxed">
-        By continuing, you agree to CodeAtlas{" "}
+        By continuing, you agree to Codewright{" "}
         <Link
           href="/terms"
           className="text-[#8E8E93] hover:text-white underline underline-offset-2 transition-colors"

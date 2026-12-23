@@ -61,7 +61,7 @@ export function LandingFooter() {
             <div className="flex items-center gap-2.5 mb-4">
               <Image src={logo} alt="" width={24} height={24} />
               <span className="text-[14px] font-bold tracking-[0.06em] uppercase text-white">
-                CODEATLAS
+                CODEWRIGHT
               </span>
             </div>
 
@@ -71,7 +71,7 @@ export function LandingFooter() {
             </p>
 
             <p className="text-[12.5px] text-[#636366] mb-6">
-              CodeAtlas runs on{" "}
+              Codewright runs on{" "}
               <span className="text-white font-medium">the Web</span>.
             </p>
           </div>
@@ -119,7 +119,7 @@ export function LandingFooter() {
 
       {/* Bottom Legal Line */}
       <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#636366]">
-        <span>© {currentYear} CodeAtlas. All rights reserved.</span>
+        <span>© {currentYear} Codewright. All rights reserved.</span>
         <div className="flex items-center gap-5">
           <Link href="/terms" className="hover:text-white transition-colors">
             Terms

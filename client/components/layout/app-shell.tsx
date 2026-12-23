@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Settings } from "lucide-react";
 
-import { CodeAtlasIcon } from "@/components/icons/codeatlas-icon";
+import { CodewrightIcon } from "@/components/icons/codewright-icon";
 
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser, useLogout } from "@/hooks/use-auth";
@@ -67,7 +67,7 @@ export function AppShell({
                 render={<Link href="/dashboard" />}
                 tooltip="DevPilot"
               >
-                <CodeAtlasIcon className="size-8 rounded-[10px]" />
+                <CodewrightIcon className="size-8 rounded-[10px]" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">DevPilot</span>
                   <span className="truncate text-xs text-muted-foreground">
@@ -216,7 +216,7 @@ export function BrandMark({ className }: { className?: string }) {
         className,
       )}
     >
-      <CodeAtlasIcon className="size-8 rounded-[10px]" />
+      <CodewrightIcon className="size-8 rounded-[10px]" />
       <span className="font-heading text-[1.05rem] leading-none">DevPilot</span>
     </div>
   );
