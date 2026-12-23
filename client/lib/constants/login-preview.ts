@@ -5,31 +5,49 @@ interface GitHubPermissionItem {
 
 export const PREVIEW_REPOSITORIES = [
   {
+    owner: "alex",
     name: "payment-api",
     status: "Indexed",
     branch: "main",
-    icon: "M5 5h14v14H5zM8 9h8M8 12h5M8 15h8",
+    fileRef: "gateway/webhook.go",
     question: "How are webhook retries handled in this repo?",
     answer:
-      "Webhook retries are guarded by a Redis lock in gateway/webhook.go (lines 42–68) with a 24h TTL before retrying failed jobs.",
+      "Webhook retries are guarded by an atomic Redis lock with a 24h TTL before re-enqueueing failed jobs.",
+    snippet: {
+      lang: "go",
+      lines: [
+        "ok, err := lock.Acquire(ctx, event.ID, 24*time.Hour)",
+        "if !ok || err != nil { return ErrDuplicateEvent }",
+      ],
+    },
   },
   {
+    owner: "alex",
     name: "notes-web",
     status: "Indexed",
     branch: "main",
-    icon: "M12 4v5M7 9h10M7 9v4M17 9v4M7 13h10",
+    fileRef: "src/app/notes/page.tsx",
     question: "How is the notes page organized?",
     answer:
-      "The notes route combines the page view with shared layout and data-loading helpers.",
+      "The notes route pairs the client editor shell with shared layout primitives and a debounced local storage loader.",
+    snippet: {
+      lang: "tsx",
+      lines: [
+        "const { notes, saveDraft } = useNotesStore(activeId);",
+        "return <NotesShell notes={notes} onChange={saveDraft} />;",
+      ],
+    },
   },
   {
+    owner: "alex",
     name: "cli-tool",
     status: "Not indexed",
     branch: "main",
-    icon: "M5 6h14v10H9l-4 3V6Z",
+    fileRef: null,
     question: "How do I add a command to this project?",
     answer:
-      "This repository is not indexed yet. Index it to retrieve relevant code context for your question.",
+      "This repository is not indexed yet. Click Index on your dashboard to enable chat for this repo.",
+    snippet: null,
   },
 ] as const;
 

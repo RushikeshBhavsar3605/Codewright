@@ -13,11 +13,14 @@ export function RepositoryPreviewShowcase() {
     PREVIEW_REPOSITORIES.find((repo) => repo.name === activeRepoName) ??
     PREVIEW_REPOSITORIES[0];
 
+  const isIndexed = activeRepo.status === "Indexed";
+
   return (
     <section className="lg:col-span-7 w-full">
-      <div className="rounded-[28px] bg-[#141414] hairline p-5 sm:p-7">
+      <div className="rounded-[28px] bg-[#141414] hairline p-4 sm:p-6">
+        {/* Compact Repo Tab Strip */}
         <div
-          className="grid grid-cols-3 gap-2 sm:gap-2.5 mb-5"
+          className="flex flex-wrap items-center gap-2 mb-4"
           role="tablist"
           aria-label="Choose a repository preview"
         >
@@ -30,122 +33,160 @@ export function RepositoryPreviewShowcase() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveRepoName(repo.name)}
-                className={`group flex flex-col items-center gap-2 p-2.5 sm:p-3 rounded-2xl transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-mono transition-all cursor-pointer border ${
                   isActive
-                    ? "bg-[#202020] border border-white/15"
-                    : "bg-transparent border border-transparent hover:bg-white/[0.03]"
+                    ? "bg-[#1E1E1E] border-white/15 text-white"
+                    : "bg-transparent border-white/[0.06] text-[#8E8E93] hover:text-white hover:bg-white/[0.03]"
                 }`}
               >
-                <svg
-                  className="w-9 h-9 sm:w-10 sm:h-10 text-[#A1A1AA]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d={repo.icon} />
-                </svg>
                 <span
-                  className={`text-[11px] font-medium truncate max-w-full ${
-                    isActive
-                      ? "text-white"
-                      : "text-[#8E8E93] group-hover:text-white/80"
-                  }`}
+                  className={isActive ? "text-[#60A5FA]" : "text-[#52525B]"}
                 >
-                  {repo.name}
+                  @
                 </span>
+                <span>{repo.name}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4 sm:p-5 mb-4">
-          <div className="flex justify-center mb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#242424] hairline text-[12px] font-medium text-white">
-              <svg
-                className="w-4 h-4 text-[#A1A1AA]"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              >
-                <path d="M5 5h14v14H5zM8 9h8M8 12h5M8 15h8" />
-              </svg>
+        {/* Chat Preview matching actual CodeAtlas chat UI */}
+        <div className="rounded-2xl bg-[#0A0A0A] border border-white/[0.08] p-4 sm:p-5 mb-4">
+          <div className="relative flex items-center justify-between border-b border-white/[0.07] pb-3 mb-4">
+            <span className="absolute bottom-0 left-0 w-3.5 h-[2px] bg-white/80" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141414] border border-white/[0.09] text-[12px] font-mono text-white">
+              <span className="text-[#60A5FA]">@</span>
               <span>
-                {activeRepo.name} · {activeRepo.branch}
+                {activeRepo.owner}/{activeRepo.name}
               </span>
             </div>
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
+                isIndexed
+                  ? "bg-[#22C55E]/10 border-[#22C55E]/25 text-[#4ADE80]"
+                  : "bg-white/[0.04] border-white/[0.08] text-[#8E8E93]"
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isIndexed ? "bg-[#22C55E]" : "bg-[#636366]"
+                }`}
+              />
+              {activeRepo.status}
+            </span>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex justify-end animate-swap">
-              <div className="relative max-w-[85%] rounded-full bg-white text-[#0A0A0A] px-4 py-2 text-[13px] font-medium leading-snug">
+          <div key={activeRepo.name} className="space-y-4 animate-swap">
+            {/* Dark User Bubble */}
+            <div className="flex justify-end">
+              <div className="max-w-[86%] rounded-2xl bg-[#161616] border border-white/[0.09] px-3.5 py-2 text-[12.5px] text-[#E5E5EA] leading-snug">
                 {activeRepo.question}
               </div>
             </div>
 
-            <div className="text-center text-[11px] text-[#636366]">
-              Today 10:12 AM
-            </div>
-
-            <div className="flex justify-start animate-swap">
-              <div className="max-w-[92%] rounded-2xl bg-[#242424] hairline-subtle px-4 py-3 text-[13px] text-[#E5E5EA] leading-[1.58]">
+            {/* Frameless Assistant Reply */}
+            <div className="space-y-3 text-[13px] text-[#D4D4D8] leading-[1.6]">
+              <p>
+                {activeRepo.fileRef && (
+                  <>
+                    From{" "}
+                    <code className="px-1.5 py-0.5 rounded bg-white/[0.07] border border-white/[0.06] font-mono text-[11.5px] text-[#E5E5EA]">
+                      {activeRepo.fileRef}
+                    </code>
+                    :{" "}
+                  </>
+                )}
                 {activeRepo.answer}
-              </div>
-            </div>
-          </div>
-        </div>
+              </p>
 
-        <div className="relative pb-10 sm:pb-8">
-          <div className="rounded-2xl bg-[#1A1A1A] hairline-subtle p-4 sm:p-5">
-            <div className="text-[11.5px] text-[#636366] mb-3.5">
-              Your repositories · indexed on demand
-            </div>
-
-            <div className="divide-y divide-white/[0.06]">
-              {PREVIEW_REPOSITORIES.map((repo) => (
-                <div
-                  key={repo.name}
-                  className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0"
-                >
-                  <span className="text-[13px] font-mono text-white/90">
-                    {repo.name}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#262626] text-[11px] font-medium text-[#A1A1AA]">
-                    {repo.status}
-                  </span>
+              {activeRepo.snippet && (
+                <div className="rounded-xl bg-[#111111] border border-white/[0.08] overflow-hidden">
+                  <div className="px-3 py-1.5 border-b border-white/[0.06] text-[11px] font-mono text-[#71717A]">
+                    {activeRepo.snippet.lang}
+                  </div>
+                  <pre className="p-3 text-[11.5px] font-mono text-[#D4D4D8] leading-[1.6] overflow-x-auto">
+                    <code>
+                      {activeRepo.snippet.lines.map((line, idx) => (
+                        <div key={idx} className="flex gap-3">
+                          <span className="text-[#52525B] select-none w-2.5 text-right">
+                            {idx + 1}
+                          </span>
+                          <span>{line}</span>
+                        </div>
+                      ))}
+                    </code>
+                  </pre>
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
-          <div className="absolute right-3 sm:right-5 bottom-0 max-w-[300px] sm:max-w-[320px] rounded-2xl bg-[#222222] border border-white/[0.12] px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
-            <div className="flex items-start gap-2.5">
+          {/* Bottom Composer Pill */}
+          <div className="mt-5 flex items-center justify-between gap-2 rounded-full bg-[#141414] border border-white/[0.09] pl-3.5 pr-1.5 py-1.5">
+            <span className="text-[12px] text-[#636366] truncate">
+              Ask about {activeRepo.owner}/{activeRepo.name}...
+            </span>
+            <span
+              className="w-7 h-7 rounded-full bg-[#52525B]/60 text-[#0A0A0A] flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
               <svg
-                className="w-5 h-5 mt-0.5 shrink-0 text-[#A1A1AA]"
+                className="w-3.5 h-3.5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth={1.5}
-                aria-hidden="true"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <path d="M12 4v5M7 9h10M7 9v4M17 9v4M7 13h10" />
+                <path d="M12 19V5" />
+                <path d="m5 12 7-7 7 7" />
               </svg>
-              <div className="min-w-0">
-                <div className="text-[12.5px] font-medium text-white leading-tight mb-1">
-                  Context retrieved
-                </div>
-                <p className="text-[12px] text-[#8E8E93] leading-snug">
-                  {activeRepo.status === "Indexed"
-                    ? `3 relevant chunks matched in ${activeRepo.name}.`
-                    : `Index ${activeRepo.name} to retrieve relevant chunks.`}
-                </p>
-              </div>
-            </div>
+            </span>
+          </div>
+        </div>
+
+        {/* Repository Status Strip */}
+        <div className="rounded-2xl bg-[#111111] border border-white/[0.07] p-4">
+          <div className="text-[11.5px] text-[#71717A] mb-3">
+            Your repositories · indexed on demand
+          </div>
+
+          <div className="divide-y divide-white/[0.06]">
+            {PREVIEW_REPOSITORIES.map((repo) => {
+              const rowActive = repo.name === activeRepoName;
+              const rowIndexed = repo.status === "Indexed";
+              return (
+                <button
+                  key={repo.name}
+                  type="button"
+                  onClick={() => setActiveRepoName(repo.name)}
+                  className="w-full flex items-center justify-between py-2.5 first:pt-0 last:pb-0 text-left hover:opacity-100 transition-opacity cursor-pointer"
+                >
+                  <span
+                    className={`text-[12.5px] font-mono ${
+                      rowActive ? "text-white" : "text-[#A1A1AA]"
+                    }`}
+                  >
+                    {repo.owner}/{repo.name}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
+                      rowIndexed
+                        ? "bg-[#22C55E]/10 border-[#22C55E]/25 text-[#4ADE80]"
+                        : "bg-white/[0.04] border-white/[0.08] text-[#8E8E93]"
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        rowIndexed ? "bg-[#22C55E]" : "bg-[#636366]"
+                      }`}
+                    />
+                    {repo.status}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
